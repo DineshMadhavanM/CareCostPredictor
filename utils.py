@@ -365,3 +365,88 @@ def generate_pdf_report(user_data, predicted_cost, risk_level, comparison_data, 
     doc.build(story)
     buffer.seek(0)
     return buffer
+
+def estimate_accident_injury_cost(accident_type, severity, hospitalization, surgery, recovery_days):
+    """
+    Estimate additional insurance cost for accident/injury
+    
+    Parameters:
+    - accident_type: car accident, fall, sports injury, workplace injury, other
+    - severity: minor, moderate, severe, critical
+    - hospitalization: yes/no
+    - surgery: yes/no
+    - recovery_days: number of days for recovery
+    """
+    base_cost = 0
+    
+    # Base cost by accident type
+    accident_costs = {
+        'car accident': 15000,
+        'fall': 8000,
+        'sports injury': 10000,
+        'workplace injury': 12000,
+        'other': 7000
+    }
+    base_cost += accident_costs.get(accident_type, 7000)
+    
+    # Severity multiplier
+    severity_multipliers = {
+        'minor': 0.5,
+        'moderate': 1.0,
+        'severe': 2.0,
+        'critical': 3.5
+    }
+    base_cost *= severity_multipliers.get(severity, 1.0)
+    
+    # Hospitalization cost
+    if hospitalization == 'yes':
+        base_cost += 5000
+        base_cost += (recovery_days * 1500)
+    
+    # Surgery cost
+    if surgery == 'yes':
+        base_cost += 25000
+    
+    # Recovery time factor (ongoing care, medication, therapy)
+    recovery_cost = recovery_days * 100
+    base_cost += recovery_cost
+    
+    return round(base_cost, 2)
+
+def get_accident_cost_breakdown(accident_type, severity, hospitalization, surgery, recovery_days):
+    """
+    Get detailed breakdown of accident/injury costs
+    """
+    breakdown = {}
+    
+    # Base cost by accident type
+    accident_costs = {
+        'car accident': 15000,
+        'fall': 8000,
+        'sports injury': 10000,
+        'workplace injury': 12000,
+        'other': 7000
+    }
+    base = accident_costs.get(accident_type, 7000)
+    
+    # Severity multiplier
+    severity_multipliers = {
+        'minor': 0.5,
+        'moderate': 1.0,
+        'severe': 2.0,
+        'critical': 3.5
+    }
+    severity_mult = severity_multipliers.get(severity, 1.0)
+    
+    breakdown['Base Treatment Cost'] = base * severity_mult
+    
+    if hospitalization == 'yes':
+        breakdown['Hospitalization'] = 5000
+        breakdown['Daily Hospital Care'] = recovery_days * 1500
+    
+    if surgery == 'yes':
+        breakdown['Surgery'] = 25000
+    
+    breakdown['Recovery & Medication'] = recovery_days * 100
+    
+    return breakdown

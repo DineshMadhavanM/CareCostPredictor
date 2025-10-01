@@ -4,7 +4,7 @@ import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
-from utils import load_model, predict_cost, get_risk_level, get_govt_vs_private_comparison, generate_pdf_report
+from utils import load_model, predict_cost, get_risk_level, get_govt_vs_private_comparison, generate_pdf_report, estimate_accident_injury_cost, get_accident_cost_breakdown
 import os
 
 # Page configuration
@@ -80,7 +80,7 @@ with st.sidebar:
         st.info("No predictions yet")
 
 # Main content tabs
-tab1, tab2, tab3, tab4 = st.tabs(["🔮 Prediction", "📊 Visualizations", "🔄 What-If Analysis", "💰 Cost Comparison"])
+tab1, tab2, tab3, tab4, tab5 = st.tabs(["🔮 Prediction", "📊 Visualizations", "🔄 What-If Analysis", "💰 Cost Comparison", "🚑 Accident/Injury Cost"])
 
 # Tab 1: Prediction
 with tab1:
@@ -463,6 +463,181 @@ with tab4:
         
         if comp_bmi > 30:
             st.warning("⚠️ High BMI increases insurance costs. Consider a weight management program to reduce premiums.")
+
+# Tab 5: Accident/Injury Cost Estimation
+with tab5:
+    st.header("Accident/Injury Cost Estimation")
+    st.markdown("""
+    Estimate additional insurance costs for accidents or injuries. This helps you understand potential 
+    out-of-pocket expenses and plan for unexpected medical events.
+    """)
+    
+    # Personal info for context
+    st.subheader("Your Profile")
+    acc_col1, acc_col2 = st.columns(2)
+    
+    with acc_col1:
+        acc_age = st.slider("Age", 18, 64, 35, key='acc_age')
+        acc_sex = st.selectbox("Gender", ['male', 'female'], key='acc_sex')
+        acc_bmi = st.slider("BMI", 15.0, 50.0, 27.0, 0.1, key='acc_bmi')
+    
+    with acc_col2:
+        acc_children = st.number_input("Children", 0, 5, 1, key='acc_children')
+        acc_smoker = st.selectbox("Smoker", ['no', 'yes'], key='acc_smoker')
+        acc_region = st.selectbox("Region", ['northeast', 'northwest', 'southeast', 'southwest'], key='acc_region')
+    
+    # Accident/Injury Details
+    st.markdown("---")
+    st.subheader("Accident/Injury Details")
+    
+    accident_col1, accident_col2 = st.columns(2)
+    
+    with accident_col1:
+        accident_type = st.selectbox(
+            "Type of Accident/Injury",
+            ['car accident', 'fall', 'sports injury', 'workplace injury', 'other'],
+            help="Select the type of accident or injury"
+        )
+        
+        severity = st.selectbox(
+            "Severity Level",
+            ['minor', 'moderate', 'severe', 'critical'],
+            help="Minor: cuts, bruises | Moderate: sprains, minor fractures | Severe: major fractures, internal injuries | Critical: life-threatening"
+        )
+        
+        recovery_days = st.slider(
+            "Estimated Recovery Time (days)",
+            min_value=1,
+            max_value=365,
+            value=30,
+            help="Number of days needed for full recovery"
+        )
+    
+    with accident_col2:
+        hospitalization = st.selectbox(
+            "Hospitalization Required?",
+            ['no', 'yes'],
+            help="Will you need to stay in the hospital?"
+        )
+        
+        surgery = st.selectbox(
+            "Surgery Required?",
+            ['no', 'yes'],
+            help="Will surgical intervention be necessary?"
+        )
+        
+        st.metric("Recovery Period", f"{recovery_days} days" if recovery_days < 30 else f"{recovery_days//30} months")
+    
+    # Calculate button
+    if st.button("💉 Estimate Accident/Injury Cost", type="primary", use_container_width=True):
+        # Get base insurance cost
+        base_cost = predict_cost(model_data, acc_age, acc_sex, acc_bmi, acc_children, acc_smoker, acc_region)
+        
+        # Get accident/injury cost
+        accident_cost = estimate_accident_injury_cost(accident_type, severity, hospitalization, surgery, recovery_days)
+        
+        # Total cost
+        total_cost = base_cost + accident_cost
+        
+        st.markdown("---")
+        st.subheader("Cost Estimation Results")
+        
+        # Display metrics
+        metric_col1, metric_col2, metric_col3, metric_col4 = st.columns(4)
+        
+        with metric_col1:
+            st.metric("Base Annual Insurance", f"${base_cost:,.2f}")
+        
+        with metric_col2:
+            st.metric("Accident/Injury Cost", f"${accident_cost:,.2f}")
+        
+        with metric_col3:
+            st.metric("Total Cost", f"${total_cost:,.2f}")
+        
+        with metric_col4:
+            increase_pct = (accident_cost / base_cost) * 100
+            st.metric("Cost Increase", f"{increase_pct:.0f}%")
+        
+        # Cost breakdown
+        st.markdown("---")
+        st.subheader("Cost Breakdown")
+        
+        breakdown = get_accident_cost_breakdown(accident_type, severity, hospitalization, surgery, recovery_days)
+        
+        breakdown_df = pd.DataFrame({
+            'Component': list(breakdown.keys()),
+            'Cost ($)': list(breakdown.values())
+        })
+        
+        fig_breakdown = px.bar(breakdown_df, x='Component', y='Cost ($)',
+                              title='Detailed Cost Breakdown',
+                              color='Cost ($)',
+                              color_continuous_scale='Reds')
+        fig_breakdown.update_layout(height=400)
+        st.plotly_chart(fig_breakdown, use_container_width=True)
+        
+        # Financial Planning
+        st.markdown("---")
+        st.subheader("💰 Financial Planning")
+        
+        plan_col1, plan_col2 = st.columns(2)
+        
+        with plan_col1:
+            st.markdown("### Immediate Costs")
+            st.write(f"**Emergency Treatment:** ${breakdown.get('Base Treatment Cost', 0):,.2f}")
+            if 'Hospitalization' in breakdown:
+                st.write(f"**Hospital Stay:** ${breakdown['Hospitalization']:,.2f}")
+            if 'Surgery' in breakdown:
+                st.write(f"**Surgery:** ${breakdown['Surgery']:,.2f}")
+        
+        with plan_col2:
+            st.markdown("### Ongoing Costs")
+            if 'Daily Hospital Care' in breakdown:
+                st.write(f"**Daily Care ({recovery_days} days):** ${breakdown['Daily Hospital Care']:,.2f}")
+            st.write(f"**Recovery & Medication:** ${breakdown.get('Recovery & Medication', 0):,.2f}")
+            st.write(f"**Monthly Average:** ${accident_cost/12:,.2f}")
+        
+        # Insurance Coverage Estimates
+        st.markdown("---")
+        st.subheader("📋 Insurance Coverage Estimates")
+        
+        govt_accident_coverage = min(accident_cost * 0.5, 10000)
+        private_accident_coverage = accident_cost * 0.85
+        
+        coverage_col1, coverage_col2 = st.columns(2)
+        
+        with coverage_col1:
+            st.markdown("### 🏛️ Government Insurance")
+            st.metric("Estimated Coverage", f"${govt_accident_coverage:,.2f}")
+            st.metric("Your Out-of-Pocket", f"${accident_cost - govt_accident_coverage:,.2f}")
+            coverage_pct = (govt_accident_coverage / accident_cost) * 100
+            st.metric("Coverage %", f"{coverage_pct:.1f}%")
+        
+        with coverage_col2:
+            st.markdown("### 🏥 Private Insurance")
+            st.metric("Estimated Coverage", f"${private_accident_coverage:,.2f}")
+            st.metric("Your Out-of-Pocket", f"${accident_cost - private_accident_coverage:,.2f}")
+            coverage_pct = (private_accident_coverage / accident_cost) * 100
+            st.metric("Coverage %", f"{coverage_pct:.1f}%")
+        
+        # Recommendations
+        st.markdown("---")
+        st.subheader("💡 Recommendations")
+        
+        if severity in ['severe', 'critical']:
+            st.error("⚠️ This is a serious medical event. Ensure you have comprehensive insurance coverage.")
+        
+        if accident_cost > 20000:
+            st.warning("💰 High medical costs detected. Consider premium insurance plans for better protection.")
+        
+        if hospitalization == 'yes' and surgery == 'yes':
+            st.info("🏥 Complex treatment requires both hospitalization and surgery. Private insurance may provide better coverage.")
+        
+        if accident_type == 'car accident':
+            st.info("🚗 Car accident victims may be eligible for additional compensation through auto insurance claims.")
+        
+        if accident_type == 'workplace injury':
+            st.info("👷 Workplace injuries may be covered under worker's compensation. Check with your employer.")
 
 # Footer
 st.markdown("---")
