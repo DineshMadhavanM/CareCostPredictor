@@ -216,7 +216,78 @@ out-of-pocket expenses and plan for unexpected medical events.''',
         'ongoing_costs': 'Ongoing Costs',
         'daily_care': 'Daily Care',
         'recovery_medication': 'Recovery & Medication',
-        'monthly_average': 'Monthly Average'
+        'monthly_average': 'Monthly Average',
+        'tab_trends': '📈 Cost Trends',
+        'tab_chatbot': '🤖 AI Chatbot',
+        'tab_document': '📄 Document Analyzer',
+        'tab_quotes': '💵 Real-time Quotes',
+        'tab_tax': '🧾 Tax Benefits',
+        'cost_trends_dashboard': 'Cost Trends Dashboard',
+        'trends_description': 'Track how your predicted insurance costs change over time based on your prediction history',
+        'trend_over_time': 'Cost Trend Over Time',
+        'predictions_count': 'Total Predictions',
+        'avg_predicted_cost': 'Average Predicted Cost',
+        'cost_range': 'Cost Range',
+        'highest_cost': 'Highest Cost',
+        'lowest_cost': 'Lowest Cost',
+        'cost_by_age_group': 'Average Cost by Age Group',
+        'cost_by_smoker': 'Cost Distribution by Smoking Status',
+        'no_trends_data': 'No prediction history available. Make some predictions to see trends!',
+        'ai_chatbot': 'AI Insurance Advisor',
+        'chatbot_description': 'Ask me anything about health insurance, coverage, premiums, or get personalized advice',
+        'ask_question': 'Ask your question',
+        'send': 'Send',
+        'chatbot_placeholder': 'E.g., What is the difference between health and life insurance?',
+        'chatbot_thinking': 'Thinking...',
+        'setup_ai': 'Setup AI Integration',
+        'ai_not_configured': 'AI chatbot is not configured. Please set up OpenAI integration to use this feature.',
+        'document_analyzer': 'Insurance Policy Document Analyzer',
+        'doc_description': 'Upload your insurance policy PDF to get AI-powered analysis and insights',
+        'upload_policy': 'Upload Insurance Policy (PDF)',
+        'analyze_button': '🔍 Analyze Document',
+        'analyzing': 'Analyzing document...',
+        'analysis_results': 'Analysis Results',
+        'key_points': 'Key Points',
+        'coverage_details': 'Coverage Details',
+        'exclusions': 'Exclusions',
+        'premium_info': 'Premium Information',
+        'no_document': 'Please upload a PDF document to analyze',
+        'realtime_quotes': 'Real-time Insurance Quotes',
+        'quotes_description': 'Get instant insurance quotes from multiple providers based on your profile',
+        'get_quotes': '💰 Get Insurance Quotes',
+        'fetching_quotes': 'Fetching quotes from providers...',
+        'available_plans': 'Available Insurance Plans',
+        'provider': 'Provider',
+        'plan_name': 'Plan Name',
+        'annual_premium': 'Annual Premium',
+        'coverage_amount': 'Coverage Amount',
+        'key_features': 'Key Features',
+        'compare_plans': 'Compare Plans',
+        'quotes_disclaimer': 'Note: These are estimated quotes. Actual premiums may vary based on medical underwriting.',
+        'tax_calculator': 'Insurance Tax Benefit Calculator',
+        'tax_description': 'Calculate tax deductions under Section 80D of the Income Tax Act',
+        'premium_paid': 'Annual Premium Paid (₹)',
+        'age_category': 'Age Category',
+        'below_60': 'Below 60 years',
+        'above_60': 'Above 60 years (Senior Citizen)',
+        'parents_premium': 'Parents Premium Paid (₹)',
+        'parents_age': 'Parents Age Category',
+        'preventive_checkup': 'Preventive Health Checkup Cost (₹)',
+        'calculate_tax': '🧾 Calculate Tax Benefit',
+        'tax_benefit_results': 'Tax Benefit Summary',
+        'self_deduction': 'Self/Family Deduction',
+        'parents_deduction': 'Parents Deduction',
+        'checkup_deduction': 'Health Checkup Deduction',
+        'total_deduction': 'Total Deduction (80D)',
+        'tax_saved_30': 'Tax Saved (30% bracket)',
+        'tax_saved_20': 'Tax Saved (20% bracket)',
+        'tax_saved_10': 'Tax Saved (10% bracket)',
+        'section_80d_info': '💡 Section 80D Information',
+        'deduction_limits': 'Deduction Limits',
+        'self_limit': 'Self/Spouse/Children: ₹25,000 (₹50,000 if senior citizen)',
+        'parents_limit': 'Parents: ₹25,000 (₹50,000 if senior citizen)',
+        'checkup_limit': 'Preventive Health Checkup: ₹5,000 (included in above limits)',
+        'max_deduction': 'Maximum Total Deduction: ₹1,00,000'
     },
     'hi': {
         'page_title': 'चिकित्सा बीमा लागत अनुमानक',
@@ -424,7 +495,78 @@ out-of-pocket expenses and plan for unexpected medical events.''',
         'ongoing_costs': 'चल रही लागत',
         'daily_care': 'दैनिक देखभाल',
         'recovery_medication': 'पुनर्प्राप्ति और दवा',
-        'monthly_average': 'मासिक औसत'
+        'monthly_average': 'मासिक औसत',
+        'tab_trends': '📈 लागत रुझान',
+        'tab_chatbot': '🤖 AI चैटबॉट',
+        'tab_document': '📄 दस्तावेज़ विश्लेषक',
+        'tab_quotes': '💵 रीयल-टाइम कोट्स',
+        'tab_tax': '🧾 कर लाभ',
+        'cost_trends_dashboard': 'लागत रुझान डैशबोर्ड',
+        'trends_description': 'अपने भविष्यवाणी इतिहास के आधार पर समय के साथ अपनी अनुमानित बीमा लागत कैसे बदलती है, इसे ट्रैक करें',
+        'trend_over_time': 'समय के साथ लागत रुझान',
+        'predictions_count': 'कुल भविष्यवाणियाँ',
+        'avg_predicted_cost': 'औसत अनुमानित लागत',
+        'cost_range': 'लागत सीमा',
+        'highest_cost': 'उच्चतम लागत',
+        'lowest_cost': 'न्यूनतम लागत',
+        'cost_by_age_group': 'आयु समूह द्वारा औसत लागत',
+        'cost_by_smoker': 'धूम्रपान स्थिति द्वारा लागत वितरण',
+        'no_trends_data': 'कोई भविष्यवाणी इतिहास उपलब्ध नहीं है। रुझान देखने के लिए कुछ भविष्यवाणियाँ करें!',
+        'ai_chatbot': 'AI बीमा सलाहकार',
+        'chatbot_description': 'स्वास्थ्य बीमा, कवरेज, प्रीमियम के बारे में कुछ भी पूछें या व्यक्तिगत सलाह प्राप्त करें',
+        'ask_question': 'अपना प्रश्न पूछें',
+        'send': 'भेजें',
+        'chatbot_placeholder': 'उदाहरण: स्वास्थ्य और जीवन बीमा में क्या अंतर है?',
+        'chatbot_thinking': 'सोच रहा है...',
+        'setup_ai': 'AI इंटीग्रेशन सेटअप करें',
+        'ai_not_configured': 'AI चैटबॉट कॉन्फ़िगर नहीं है। इस सुविधा का उपयोग करने के लिए कृपया OpenAI इंटीग्रेशन सेटअप करें।',
+        'document_analyzer': 'बीमा पॉलिसी दस्तावेज़ विश्लेषक',
+        'doc_description': 'AI-संचालित विश्लेषण और अंतर्दृष्टि प्राप्त करने के लिए अपनी बीमा पॉलिसी PDF अपलोड करें',
+        'upload_policy': 'बीमा पॉलिसी अपलोड करें (PDF)',
+        'analyze_button': '🔍 दस्तावेज़ का विश्लेषण करें',
+        'analyzing': 'दस्तावेज़ का विश्लेषण कर रहे हैं...',
+        'analysis_results': 'विश्लेषण परिणाम',
+        'key_points': 'मुख्य बिंदु',
+        'coverage_details': 'कवरेज विवरण',
+        'exclusions': 'बहिष्करण',
+        'premium_info': 'प्रीमियम जानकारी',
+        'no_document': 'कृपया विश्लेषण के लिए एक PDF दस्तावेज़ अपलोड करें',
+        'realtime_quotes': 'रीयल-टाइम बीमा कोट्स',
+        'quotes_description': 'अपनी प्रोफ़ाइल के आधार पर कई प्रदाताओं से तत्काल बीमा कोट्स प्राप्त करें',
+        'get_quotes': '💰 बीमा कोट्स प्राप्त करें',
+        'fetching_quotes': 'प्रदाताओं से कोट्स प्राप्त कर रहे हैं...',
+        'available_plans': 'उपलब्ध बीमा योजनाएं',
+        'provider': 'प्रदाता',
+        'plan_name': 'योजना का नाम',
+        'annual_premium': 'वार्षिक प्रीमियम',
+        'coverage_amount': 'कवरेज राशि',
+        'key_features': 'मुख्य विशेषताएं',
+        'compare_plans': 'योजनाओं की तुलना करें',
+        'quotes_disclaimer': 'नोट: ये अनुमानित कोट्स हैं। वास्तविक प्रीमियम चिकित्सा अंडरराइटिंग के आधार पर भिन्न हो सकते हैं।',
+        'tax_calculator': 'बीमा कर लाभ कैलकुलेटर',
+        'tax_description': 'आयकर अधिनियम की धारा 80D के तहत कर कटौती की गणना करें',
+        'premium_paid': 'भुगतान किया गया वार्षिक प्रीमियम (₹)',
+        'age_category': 'आयु श्रेणी',
+        'below_60': '60 वर्ष से कम',
+        'above_60': '60 वर्ष से अधिक (वरिष्ठ नागरिक)',
+        'parents_premium': 'माता-पिता का प्रीमियम भुगतान (₹)',
+        'parents_age': 'माता-पिता की आयु श्रेणी',
+        'preventive_checkup': 'निवारक स्वास्थ्य जांच लागत (₹)',
+        'calculate_tax': '🧾 कर लाभ की गणना करें',
+        'tax_benefit_results': 'कर लाभ सारांश',
+        'self_deduction': 'स्व/परिवार कटौती',
+        'parents_deduction': 'माता-पिता कटौती',
+        'checkup_deduction': 'स्वास्थ्य जांच कटौती',
+        'total_deduction': 'कुल कटौती (80D)',
+        'tax_saved_30': 'बचाया गया कर (30% ब्रैकेट)',
+        'tax_saved_20': 'बचाया गया कर (20% ब्रैकेट)',
+        'tax_saved_10': 'बचाया गया कर (10% ब्रैकेट)',
+        'section_80d_info': '💡 धारा 80D जानकारी',
+        'deduction_limits': 'कटौती सीमाएं',
+        'self_limit': 'स्व/पति-पत्नी/बच्चे: ₹25,000 (₹50,000 यदि वरिष्ठ नागरिक)',
+        'parents_limit': 'माता-पिता: ₹25,000 (₹50,000 यदि वरिष्ठ नागरिक)',
+        'checkup_limit': 'निवारक स्वास्थ्य जांच: ₹5,000 (उपरोक्त सीमाओं में शामिल)',
+        'max_deduction': 'अधिकतम कुल कटौती: ₹1,00,000'
     },
     'ta': {
         'page_title': 'மருத்துவ காப்பீட்டு செலவு கணிப்பு',
@@ -632,7 +774,78 @@ out-of-pocket expenses and plan for unexpected medical events.''',
         'ongoing_costs': 'நடந்துகொண்டிருக்கும் செலவுகள்',
         'daily_care': 'தினசரி பராமரிப்பு',
         'recovery_medication': 'மீட்பு மற்றும் மருந்து',
-        'monthly_average': 'மாதாந்திர சராசரி'
+        'monthly_average': 'மாதாந்திர சராசரி',
+        'tab_trends': '📈 செலவு போக்குகள்',
+        'tab_chatbot': '🤖 AI சாட்பாட்',
+        'tab_document': '📄 ஆவண பகுப்பாய்வி',
+        'tab_quotes': '💵 நேரடி மேற்கோள்கள்',
+        'tab_tax': '🧾 வரி நன்மைகள்',
+        'cost_trends_dashboard': 'செலவு போக்குகள் டாஷ்போர்டு',
+        'trends_description': 'உங்கள் கணிப்பு வரலாற்றின் அடிப்படையில் காலப்போக்கில் உங்கள் கணிக்கப்பட்ட காப்பீட்டு செலவுகள் எவ்வாறு மாறுகின்றன என்பதைக் கண்காணிக்கவும்',
+        'trend_over_time': 'காலப்போக்கில் செலவு போக்கு',
+        'predictions_count': 'மொத்த கணிப்புகள்',
+        'avg_predicted_cost': 'சராசரி கணிக்கப்பட்ட செலவு',
+        'cost_range': 'செலவு வரம்பு',
+        'highest_cost': 'அதிகபட்ச செலவு',
+        'lowest_cost': 'குறைந்தபட்ச செலவு',
+        'cost_by_age_group': 'வயது குழுவின்படி சராசரி செலவு',
+        'cost_by_smoker': 'புகைபிடித்தல் நிலையின்படி செலவு விநியோகம்',
+        'no_trends_data': 'கணிப்பு வரலாறு கிடைக்கவில்லை. போக்குகளைக் காண சில கணிப்புகளை செய்யுங்கள்!',
+        'ai_chatbot': 'AI காப்பீட்டு ஆலோசகர்',
+        'chatbot_description': 'சுகாதார காப்பீடு, கவரேஜ், பிரீமியங்கள் அல்லது தனிப்பயனாக்கப்பட்ட ஆலோசனை பற்றி எதையும் கேளுங்கள்',
+        'ask_question': 'உங்கள் கேள்வியைக் கேளுங்கள்',
+        'send': 'அனுப்பு',
+        'chatbot_placeholder': 'உதாரணம்: சுகாதார மற்றும் ஆயுள் காப்பீட்டுக்கு இடையே என்ன வித்தியாசம்?',
+        'chatbot_thinking': 'சிந்தித்துக்கொண்டிருக்கிறது...',
+        'setup_ai': 'AI ஒருங்கிணைப்பை அமைக்கவும்',
+        'ai_not_configured': 'AI சாட்பாட் கட்டமைக்கப்படவில்லை. இந்த அம்சத்தைப் பயன்படுத்த OpenAI ஒருங்கிணைப்பை அமைக்கவும்.',
+        'document_analyzer': 'காப்பீட்டு பாலிசி ஆவண பகுப்பாய்வி',
+        'doc_description': 'AI-இயங்கும் பகுப்பாய்வு மற்றும் நுண்ணறிவுகளைப் பெற உங்கள் காப்பீட்டு பாலிசி PDF ஐ பதிவேற்றவும்',
+        'upload_policy': 'காப்பீட்டு பாலிசியை பதிவேற்றவும் (PDF)',
+        'analyze_button': '🔍 ஆவணத்தை பகுப்பாய்வு செய்யவும்',
+        'analyzing': 'ஆவணத்தை பகுப்பாய்வு செய்கிறது...',
+        'analysis_results': 'பகுப்பாய்வு முடிவுகள்',
+        'key_points': 'முக்கிய புள்ளிகள்',
+        'coverage_details': 'கவரேஜ் விவரங்கள்',
+        'exclusions': 'விலக்குகள்',
+        'premium_info': 'பிரீமியம் தகவல்',
+        'no_document': 'பகுப்பாய்வு செய்ய PDF ஆவணத்தைப் பதிவேற்றவும்',
+        'realtime_quotes': 'நேரடி காப்பீட்டு மேற்கோள்கள்',
+        'quotes_description': 'உங்கள் சுயவிவரத்தின் அடிப்படையில் பல வழங்குநர்களிடமிருந்து உடனடி காப்பீட்டு மேற்கோள்களைப் பெறுங்கள்',
+        'get_quotes': '💰 காப்பீட்டு மேற்கோள்களைப் பெறுங்கள்',
+        'fetching_quotes': 'வழங்குநர்களிடமிருந்து மேற்கோள்களைப் பெறுகிறது...',
+        'available_plans': 'கிடைக்கக்கூடிய காப்பீட்டு திட்டங்கள்',
+        'provider': 'வழங்குநர்',
+        'plan_name': 'திட்டத்தின் பெயர்',
+        'annual_premium': 'வருடாந்திர பிரீமியம்',
+        'coverage_amount': 'கவரேஜ் தொகை',
+        'key_features': 'முக்கிய அம்சங்கள்',
+        'compare_plans': 'திட்டங்களை ஒப்பிடுங்கள்',
+        'quotes_disclaimer': 'குறிப்பு: இவை மதிப்பிடப்பட்ட மேற்கோள்கள். உண்மையான பிரீமியங்கள் மருத்துவ அண்டர்ரைட்டிங்கின் அடிப்படையில் மாறுபடலாம்.',
+        'tax_calculator': 'காப்பீட்டு வரி நன்மை கால்குலேட்டர்',
+        'tax_description': 'வருமான வரி சட்டத்தின் பிரிவு 80D இன் கீழ் வரி விலக்குகளை கணக்கிடுங்கள்',
+        'premium_paid': 'செலுத்தப்பட்ட வருடாந்திர பிரீமியம் (₹)',
+        'age_category': 'வயது வகை',
+        'below_60': '60 வயதுக்குக் குறைவானவர்',
+        'above_60': '60 வயதுக்கு மேற்பட்டவர் (மூத்த குடிமகன்)',
+        'parents_premium': 'பெற்றோர் பிரீமியம் செலுத்தப்பட்டது (₹)',
+        'parents_age': 'பெற்றோர் வயது வகை',
+        'preventive_checkup': 'தடுப்பு சுகாதார பரிசோதனை செலவு (₹)',
+        'calculate_tax': '🧾 வரி நன்மையை கணக்கிடுங்கள்',
+        'tax_benefit_results': 'வரி நன்மை சுருக்கம்',
+        'self_deduction': 'சுய/குடும்ப விலக்கு',
+        'parents_deduction': 'பெற்றோர் விலக்கு',
+        'checkup_deduction': 'சுகாதார பரிசோதனை விலக்கு',
+        'total_deduction': 'மொத்த விலக்கு (80D)',
+        'tax_saved_30': 'சேமிக்கப்பட்ட வரி (30% வரம்பு)',
+        'tax_saved_20': 'சேமிக்கப்பட்ட வரி (20% வரம்பு)',
+        'tax_saved_10': 'சேமிக்கப்பட்ட வரி (10% வரம்பு)',
+        'section_80d_info': '💡 பிரிவு 80D தகவல்',
+        'deduction_limits': 'விலக்கு வரம்புகள்',
+        'self_limit': 'சுய/மனைவி/குழந்தைகள்: ₹25,000 (₹50,000 மூத்த குடிமகன் என்றால்)',
+        'parents_limit': 'பெற்றோர்: ₹25,000 (₹50,000 மூத்த குடிமகன் என்றால்)',
+        'checkup_limit': 'தடுப்பு சுகாதார பரிசோதனை: ₹5,000 (மேலே உள்ள வரம்புகளில் சேர்க்கப்பட்டுள்ளது)',
+        'max_deduction': 'அதிகபட்ச மொத்த விலக்கு: ₹1,00,000'
     }
 }
 
@@ -650,9 +863,9 @@ if 'language' not in st.session_state:
 if 'prediction_history' not in st.session_state:
     st.session_state.prediction_history = []
 
-# Helper function to get translation
+# Helper function to get translation with fallback
 def t(key):
-    return translations[st.session_state.language].get(key, key)
+    return translations[st.session_state.language].get(key, translations['en'].get(key, key))
 
 # Initialize model and data
 @st.cache_resource
@@ -679,11 +892,12 @@ with st.sidebar:
     # Language selector
     st.header(t('language_selector'))
     language_option = st.selectbox(
-        "", 
+        "Select Language", 
         options=['en', 'hi', 'ta'],
         format_func=lambda x: 'English' if x == 'en' else ('हिन्दी' if x == 'hi' else 'தமிழ்'),
         index=0 if st.session_state.language == 'en' else (1 if st.session_state.language == 'hi' else 2),
-        key='language_selector'
+        key='language_selector',
+        label_visibility="collapsed"
     )
     
     if language_option != st.session_state.language:
@@ -741,7 +955,18 @@ with st.sidebar:
         st.info(t('no_predictions'))
 
 # Main content tabs
-tab1, tab2, tab3, tab4, tab5 = st.tabs([t('tab_prediction'), t('tab_visualizations'), t('tab_whatif'), t('tab_cost_comparison'), t('tab_accident')])
+tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8, tab9, tab10 = st.tabs([
+    t('tab_prediction'), 
+    t('tab_visualizations'), 
+    t('tab_whatif'), 
+    t('tab_cost_comparison'), 
+    t('tab_accident'),
+    t('tab_trends'),
+    t('tab_chatbot'),
+    t('tab_document'),
+    t('tab_quotes'),
+    t('tab_tax')
+])
 
 # Tab 1: Prediction
 with tab1:
@@ -1321,6 +1546,322 @@ with tab5:
         
         if accident_type == 'workplace injury':
             st.info("👷 Workplace injuries may be covered under worker's compensation. Check with your employer.")
+
+# Tab 6: Cost Trends Dashboard
+with tab6:
+    st.header(t('cost_trends_dashboard'))
+    st.markdown(t('trends_description'))
+    
+    if len(st.session_state.prediction_history) > 0:
+        history_df = pd.DataFrame(st.session_state.prediction_history)
+        history_df['timestamp'] = pd.to_datetime(history_df['timestamp'])
+        
+        # Key metrics
+        col1, col2, col3 = st.columns(3)
+        with col1:
+            st.metric(t('predictions_count'), len(history_df))
+        with col2:
+            st.metric(t('avg_predicted_cost'), f"₹{history_df['predicted_cost'].mean():,.2f}")
+        with col3:
+            cost_range = history_df['predicted_cost'].max() - history_df['predicted_cost'].min()
+            st.metric(t('cost_range'), f"₹{cost_range:,.2f}")
+        
+        # Trend over time
+        st.markdown("---")
+        st.subheader(t('trend_over_time'))
+        fig_trend = px.line(history_df, x='timestamp', y='predicted_cost',
+                           title=t('trend_over_time'),
+                           labels={'predicted_cost': t('insurance_cost'), 'timestamp': 'Time'})
+        fig_trend.update_traces(mode='lines+markers')
+        st.plotly_chart(fig_trend, use_container_width=True)
+        
+        # Additional analytics
+        col1, col2 = st.columns(2)
+        
+        with col1:
+            st.subheader(t('cost_by_age_group'))
+            history_df['age_group'] = pd.cut(history_df['age'], bins=[0, 30, 40, 50, 65], labels=['18-30', '31-40', '41-50', '51-64'])
+            age_group_avg = history_df.groupby('age_group')['predicted_cost'].mean().reset_index()
+            fig_age = px.bar(age_group_avg, x='age_group', y='predicted_cost',
+                           labels={'predicted_cost': t('average_cost'), 'age_group': t('age')})
+            st.plotly_chart(fig_age, use_container_width=True)
+        
+        with col2:
+            st.subheader(t('cost_by_smoker'))
+            smoker_dist = history_df.groupby('smoker')['predicted_cost'].mean().reset_index()
+            fig_smoker = px.pie(smoker_dist, values='predicted_cost', names='smoker',
+                              title=t('cost_by_smoker'))
+            st.plotly_chart(fig_smoker, use_container_width=True)
+        
+        # Highest and lowest predictions
+        st.markdown("---")
+        col1, col2 = st.columns(2)
+        with col1:
+            max_idx = history_df['predicted_cost'].idxmax()
+            max_pred = history_df.loc[max_idx]
+            st.metric(t('highest_cost'), f"₹{max_pred['predicted_cost']:,.2f}", 
+                     f"Age: {max_pred['age']}, Smoker: {max_pred['smoker']}")
+        with col2:
+            min_idx = history_df['predicted_cost'].idxmin()
+            min_pred = history_df.loc[min_idx]
+            st.metric(t('lowest_cost'), f"₹{min_pred['predicted_cost']:,.2f}",
+                     f"Age: {min_pred['age']}, Smoker: {min_pred['smoker']}")
+    else:
+        st.info(t('no_trends_data'))
+
+# Tab 7: AI Chatbot
+with tab7:
+    st.header(t('ai_chatbot'))
+    st.markdown(t('chatbot_description'))
+    
+    # Check if OpenAI is configured
+    if 'OPENAI_API_KEY' not in os.environ:
+        st.warning(t('ai_not_configured'))
+        if st.button(t('setup_ai')):
+            st.info("Please add the OpenAI blueprint to enable AI chatbot functionality.")
+    else:
+        # Initialize chat history
+        if 'chat_history' not in st.session_state:
+            st.session_state.chat_history = []
+        
+        # Display chat history
+        for message in st.session_state.chat_history:
+            with st.chat_message(message["role"]):
+                st.markdown(message["content"])
+        
+        # Chat input
+        if prompt := st.chat_input(t('chatbot_placeholder')):
+            # Add user message
+            st.session_state.chat_history.append({"role": "user", "content": prompt})
+            with st.chat_message("user"):
+                st.markdown(prompt)
+            
+            # Generate AI response
+            with st.chat_message("assistant"):
+                with st.spinner(t('chatbot_thinking')):
+                    try:
+                        from openai import OpenAI
+                        client = OpenAI()
+                        
+                        # Context about insurance
+                        system_prompt = """You are an expert health insurance advisor in India. 
+                        Help users understand health insurance concepts, coverage options, premiums, 
+                        tax benefits under Section 80D, and provide personalized advice based on their needs.
+                        Be concise, accurate, and helpful."""
+                        
+                        response = client.chat.completions.create(
+                            model="gpt-3.5-turbo",
+                            messages=[
+                                {"role": "system", "content": system_prompt},
+                                *[{"role": m["role"], "content": m["content"]} for m in st.session_state.chat_history]
+                            ],
+                            timeout=30
+                        )
+                        
+                        ai_response = response.choices[0].message.content
+                        st.markdown(ai_response)
+                        st.session_state.chat_history.append({"role": "assistant", "content": ai_response})
+                    except Exception as e:
+                        if "timeout" in str(e).lower():
+                            st.error("Request timeout. The AI service took too long to respond. Please try again.")
+                        elif "api_key" in str(e).lower():
+                            st.error("Invalid API key. Please configure your OpenAI API key correctly.")
+                        elif "rate_limit" in str(e).lower():
+                            st.error("Rate limit exceeded. Please wait a moment and try again.")
+                        else:
+                            st.error(f"AI Error: {str(e)}")
+
+# Tab 8: Document Analyzer
+with tab8:
+    st.header(t('document_analyzer'))
+    st.markdown(t('doc_description'))
+    
+    uploaded_file = st.file_uploader(t('upload_policy'), type=['pdf'])
+    
+    if uploaded_file is not None:
+        # Validate file size (max 10MB)
+        if uploaded_file.size > 10 * 1024 * 1024:
+            st.error("File size too large. Please upload a PDF smaller than 10MB.")
+        elif st.button(t('analyze_button'), type="primary"):
+            with st.spinner(t('analyzing')):
+                try:
+                    # Read PDF content
+                    from PyPDF2 import PdfReader
+                    reader = PdfReader(uploaded_file)
+                    text = ""
+                    for page in reader.pages:
+                        text += page.extract_text()
+                    
+                    # Display analysis (simplified version)
+                    st.success(t('analysis_results'))
+                    
+                    # Key points extraction (simplified)
+                    st.subheader(t('key_points'))
+                    st.markdown(f"""
+                    - Document contains {len(reader.pages)} pages
+                    - Approximately {len(text.split())} words
+                    - Policy document uploaded successfully
+                    """)
+                    
+                    # Show sample text
+                    st.subheader(t('coverage_details'))
+                    st.text_area("Document Preview", text[:1000] + "...", height=200)
+                    
+                    # AI analysis if OpenAI is available
+                    if 'OPENAI_API_KEY' in os.environ:
+                        try:
+                            from openai import OpenAI
+                            client = OpenAI()
+                            
+                            response = client.chat.completions.create(
+                                model="gpt-3.5-turbo",
+                                messages=[
+                                    {"role": "system", "content": "You are an insurance policy analyst. Analyze this policy document and extract key information."},
+                                    {"role": "user", "content": f"Analyze this insurance policy and provide: 1) Key coverage details, 2) Exclusions, 3) Premium information. Document text: {text[:3000]}"}
+                                ]
+                            )
+                            
+                            st.subheader("AI Analysis")
+                            st.markdown(response.choices[0].message.content)
+                        except:
+                            pass
+                    
+                except Exception as e:
+                    if "encrypted" in str(e).lower():
+                        st.error("This PDF appears to be encrypted or password-protected. Please upload an unencrypted PDF.")
+                    elif "damaged" in str(e).lower() or "invalid" in str(e).lower():
+                        st.error("This PDF appears to be corrupted or invalid. Please upload a valid PDF document.")
+                    else:
+                        st.error(f"Error analyzing document: {str(e)}")
+    else:
+        st.info(t('no_document'))
+
+# Tab 9: Real-time Insurance Quotes
+with tab9:
+    st.header(t('realtime_quotes'))
+    st.markdown(t('quotes_description'))
+    st.info("ℹ️ These are simulated quotes for demonstration. For actual quotes, please contact insurance providers directly.")
+    
+    # User profile for quotes
+    quote_col1, quote_col2 = st.columns(2)
+    
+    with quote_col1:
+        quote_age = st.slider(t('age'), 18, 64, 30, key='quote_age')
+        quote_sex = st.selectbox(t('gender'), ['male', 'female'], key='quote_sex', format_func=lambda x: t(x))
+        quote_bmi = st.slider(t('bmi'), 15.0, 50.0, 25.0, 0.1, key='quote_bmi')
+    
+    with quote_col2:
+        quote_children = st.number_input(t('children'), 0, 5, 0, key='quote_children')
+        quote_smoker = st.selectbox(t('smoking_status'), ['no', 'yes'], key='quote_smoker', format_func=lambda x: t(x))
+        quote_region = st.selectbox(t('region'), ['northeast', 'northwest', 'southeast', 'southwest'], key='quote_region', format_func=lambda x: t(x))
+    
+    if st.button(t('get_quotes'), type="primary"):
+        with st.spinner(t('fetching_quotes')):
+            # Calculate base prediction
+            base_cost = predict_cost(model_data, quote_age, quote_sex, quote_bmi, quote_children, quote_smoker, quote_region)
+            
+            # Generate mock quotes from different providers
+            providers = [
+                {"name": "HDFC ERGO", "multiplier": 0.95, "coverage": "5 Lakh"},
+                {"name": "ICICI Lombard", "multiplier": 1.0, "coverage": "5 Lakh"},
+                {"name": "Star Health", "multiplier": 0.92, "coverage": "5 Lakh"},
+                {"name": "Care Health", "multiplier": 0.98, "coverage": "5 Lakh"},
+                {"name": "Max Bupa", "multiplier": 1.05, "coverage": "5 Lakh"},
+            ]
+            
+            st.subheader(t('available_plans'))
+            
+            for provider in providers:
+                premium = base_cost * provider['multiplier']
+                with st.expander(f"{provider['name']} - ₹{premium:,.2f}/year"):
+                    col1, col2 = st.columns(2)
+                    with col1:
+                        st.metric(t('annual_premium'), f"₹{premium:,.2f}")
+                        st.metric(t('coverage_amount'), provider['coverage'])
+                    with col2:
+                        st.markdown(f"**{t('key_features')}:**")
+                        st.markdown("""
+                        - Cashless hospitalization
+                        - Pre and post hospitalization
+                        - Ambulance charges
+                        - Day care procedures
+                        """)
+            
+            st.info(t('quotes_disclaimer'))
+
+# Tab 10: Tax Benefit Calculator
+with tab10:
+    st.header(t('tax_calculator'))
+    st.markdown(t('tax_description'))
+    
+    tax_col1, tax_col2 = st.columns(2)
+    
+    with tax_col1:
+        st.subheader(t('personal_info'))
+        self_premium = st.number_input(t('premium_paid'), 0, 100000, 25000, 1000)
+        self_age_cat = st.selectbox(t('age_category'), [t('below_60'), t('above_60')])
+        
+    with tax_col2:
+        st.subheader("Parents")
+        parents_premium = st.number_input(t('parents_premium'), 0, 100000, 0, 1000)
+        parents_age_cat = st.selectbox(t('parents_age'), [t('below_60'), t('above_60')])
+    
+    checkup_cost = st.number_input(t('preventive_checkup'), 0, 5000, 0, 500)
+    
+    if st.button(t('calculate_tax'), type="primary"):
+        # Calculate deductions
+        self_limit = 50000 if t('above_60') in self_age_cat else 25000
+        parents_limit = 50000 if t('above_60') in parents_age_cat else 25000
+        
+        self_deduction = min(self_premium, self_limit)
+        parents_deduction = min(parents_premium, parents_limit)
+        checkup_deduction = min(checkup_cost, 5000)
+        
+        # Checkup is included in the limits, not additional
+        total_deduction = min(self_deduction + parents_deduction, 100000)
+        
+        st.markdown("---")
+        st.subheader(t('tax_benefit_results'))
+        
+        # Display deductions
+        result_col1, result_col2, result_col3, result_col4 = st.columns(4)
+        
+        with result_col1:
+            st.metric(t('self_deduction'), f"₹{self_deduction:,}")
+        with result_col2:
+            st.metric(t('parents_deduction'), f"₹{parents_deduction:,}")
+        with result_col3:
+            st.metric(t('checkup_deduction'), f"₹{checkup_deduction:,}")
+        with result_col4:
+            st.metric(t('total_deduction'), f"₹{total_deduction:,}")
+        
+        # Tax savings
+        st.markdown("---")
+        st.subheader("Tax Savings by Bracket")
+        
+        savings_col1, savings_col2, savings_col3 = st.columns(3)
+        
+        with savings_col1:
+            tax_30 = total_deduction * 0.30
+            st.metric(t('tax_saved_30'), f"₹{tax_30:,}")
+        with savings_col2:
+            tax_20 = total_deduction * 0.20
+            st.metric(t('tax_saved_20'), f"₹{tax_20:,}")
+        with savings_col3:
+            tax_10 = total_deduction * 0.10
+            st.metric(t('tax_saved_10'), f"₹{tax_10:,}")
+        
+        # Information
+        st.markdown("---")
+        st.info(f"""
+        **{t('section_80d_info')}**
+        
+        {t('deduction_limits')}:
+        - {t('self_limit')}
+        - {t('parents_limit')}
+        - {t('checkup_limit')}
+        - {t('max_deduction')}
+        """)
 
 # Footer
 st.markdown("---")
