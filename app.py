@@ -4,7 +4,7 @@ import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
-from utils import load_model, predict_cost, get_risk_level, get_govt_vs_private_comparison
+from utils import load_model, predict_cost, get_risk_level, get_govt_vs_private_comparison, generate_pdf_report
 import os
 
 # Page configuration
@@ -132,6 +132,30 @@ with tab1:
                            color='Impact ($)',
                            color_continuous_scale='RdYlGn_r')
         st.plotly_chart(fig_impact, use_container_width=True)
+        
+        # PDF Export
+        st.markdown("---")
+        st.subheader("Export Report")
+        
+        user_data = {
+            'age': age,
+            'sex': sex,
+            'bmi': bmi,
+            'children': children,
+            'smoker': smoker,
+            'region': region
+        }
+        comparison_data = get_govt_vs_private_comparison(predicted_cost)
+        
+        pdf_buffer = generate_pdf_report(user_data, predicted_cost, risk_level, comparison_data, factor_impacts)
+        
+        st.download_button(
+            label="📄 Download PDF Report",
+            data=pdf_buffer,
+            file_name=f"insurance_prediction_report_{age}y_{sex}_{region}.pdf",
+            mime="application/pdf",
+            use_container_width=True
+        )
 
 # Tab 2: Visualizations
 with tab2:

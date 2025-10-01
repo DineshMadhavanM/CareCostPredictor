@@ -173,3 +173,195 @@ def get_govt_vs_private_comparison(predicted_cost):
         'private_base': round(private_base, 2),
         'private_premium': round(private_premium, 2)
     }
+
+def generate_pdf_report(user_data, predicted_cost, risk_level, comparison_data, factor_impacts=None):
+    """
+    Generate a PDF report with prediction summary and analysis
+    """
+    from reportlab.lib.pagesizes import letter
+    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+    from reportlab.lib.units import inch
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
+    from reportlab.lib import colors
+    from reportlab.lib.enums import TA_CENTER, TA_LEFT
+    from datetime import datetime
+    import io
+    
+    buffer = io.BytesIO()
+    doc = SimpleDocTemplate(buffer, pagesize=letter)
+    styles = getSampleStyleSheet()
+    story = []
+    
+    # Custom styles
+    title_style = ParagraphStyle(
+        'CustomTitle',
+        parent=styles['Heading1'],
+        fontSize=24,
+        textColor=colors.HexColor('#2c3e50'),
+        spaceAfter=30,
+        alignment=TA_CENTER
+    )
+    
+    heading_style = ParagraphStyle(
+        'CustomHeading',
+        parent=styles['Heading2'],
+        fontSize=16,
+        textColor=colors.HexColor('#34495e'),
+        spaceAfter=12,
+        spaceBefore=12
+    )
+    
+    # Title
+    story.append(Paragraph("Medical Insurance Cost Prediction Report", title_style))
+    story.append(Spacer(1, 0.2*inch))
+    
+    # Date
+    date_str = datetime.now().strftime("%B %d, %Y")
+    story.append(Paragraph(f"Generated on: {date_str}", styles['Normal']))
+    story.append(Spacer(1, 0.3*inch))
+    
+    # Personal Information
+    story.append(Paragraph("Personal Information", heading_style))
+    personal_data = [
+        ['Age:', f"{user_data['age']} years"],
+        ['Gender:', user_data['sex'].capitalize()],
+        ['BMI:', f"{user_data['bmi']:.1f}"],
+        ['Children:', str(user_data['children'])],
+        ['Smoking Status:', user_data['smoker'].capitalize()],
+        ['Region:', user_data['region'].capitalize()]
+    ]
+    
+    personal_table = Table(personal_data, colWidths=[2*inch, 4*inch])
+    personal_table.setStyle(TableStyle([
+        ('FONTNAME', (0, 0), (-1, -1), 'Helvetica'),
+        ('FONTSIZE', (0, 0), (-1, -1), 11),
+        ('TEXTCOLOR', (0, 0), (0, -1), colors.HexColor('#2c3e50')),
+        ('FONTNAME', (0, 0), (0, -1), 'Helvetica-Bold'),
+        ('PADDING', (0, 0), (-1, -1), 8),
+    ]))
+    story.append(personal_table)
+    story.append(Spacer(1, 0.3*inch))
+    
+    # Prediction Results
+    story.append(Paragraph("Prediction Results", heading_style))
+    
+    risk_color = '#27ae60' if risk_level == 'Low' else ('#f39c12' if risk_level == 'Medium' else '#e74c3c')
+    
+    prediction_data = [
+        ['Predicted Annual Cost:', f"${predicted_cost:,.2f}"],
+        ['Monthly Premium (Est.):', f"${predicted_cost/12:,.2f}"],
+        ['Risk Level:', risk_level]
+    ]
+    
+    prediction_table = Table(prediction_data, colWidths=[2.5*inch, 3.5*inch])
+    prediction_table.setStyle(TableStyle([
+        ('FONTNAME', (0, 0), (-1, -1), 'Helvetica'),
+        ('FONTSIZE', (0, 0), (-1, -1), 12),
+        ('TEXTCOLOR', (0, 0), (0, -1), colors.HexColor('#2c3e50')),
+        ('FONTNAME', (0, 0), (0, -1), 'Helvetica-Bold'),
+        ('FONTNAME', (1, 0), (1, 0), 'Helvetica-Bold'),
+        ('TEXTCOLOR', (1, 0), (1, 0), colors.HexColor('#2980b9')),
+        ('FONTSIZE', (1, 0), (1, 0), 14),
+        ('TEXTCOLOR', (1, 2), (1, 2), colors.HexColor(risk_color)),
+        ('FONTNAME', (1, 2), (1, 2), 'Helvetica-Bold'),
+        ('PADDING', (0, 0), (-1, -1), 8),
+    ]))
+    story.append(prediction_table)
+    story.append(Spacer(1, 0.3*inch))
+    
+    # Cost Comparison
+    story.append(Paragraph("Government vs Private Insurance Comparison", heading_style))
+    
+    comparison_info = [
+        ['Insurance Type', 'Coverage', 'Cost'],
+        ['Government Scheme', f"${comparison_data['govt_coverage']:,.2f}", f"Out-of-pocket: ${comparison_data['govt_out_of_pocket']:,.2f}"],
+        ['Private (Base Plan)', f"${comparison_data['private_base']:,.2f}", f"Est. ${comparison_data['private_base']:,.2f}"],
+        ['Private (Premium Plan)', f"${comparison_data['private_premium']:,.2f}", f"Est. ${comparison_data['private_premium']:,.2f}"]
+    ]
+    
+    comparison_table = Table(comparison_info, colWidths=[2*inch, 2*inch, 2*inch])
+    comparison_table.setStyle(TableStyle([
+        ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#3498db')),
+        ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
+        ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+        ('FONTSIZE', (0, 0), (-1, 0), 11),
+        ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+        ('FONTNAME', (0, 1), (-1, -1), 'Helvetica'),
+        ('FONTSIZE', (0, 1), (-1, -1), 10),
+        ('GRID', (0, 0), (-1, -1), 1, colors.black),
+        ('PADDING', (0, 0), (-1, -1), 8),
+        ('BACKGROUND', (0, 1), (-1, -1), colors.beige),
+    ]))
+    story.append(comparison_table)
+    story.append(Spacer(1, 0.3*inch))
+    
+    # Cost Factor Analysis
+    if factor_impacts:
+        story.append(Paragraph("Cost Factor Analysis", heading_style))
+        
+        factor_data = [['Factor', 'Impact ($)']]
+        for factor, impact in factor_impacts.items():
+            factor_data.append([factor, f"${impact:,.2f}"])
+        
+        factor_table = Table(factor_data, colWidths=[3*inch, 2*inch])
+        factor_table.setStyle(TableStyle([
+            ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#34495e')),
+            ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
+            ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+            ('FONTSIZE', (0, 0), (-1, 0), 11),
+            ('FONTNAME', (0, 1), (-1, -1), 'Helvetica'),
+            ('FONTSIZE', (0, 1), (-1, -1), 10),
+            ('GRID', (0, 0), (-1, -1), 1, colors.black),
+            ('PADDING', (0, 0), (-1, -1), 8),
+            ('BACKGROUND', (0, 1), (-1, -1), colors.lightgrey),
+        ]))
+        story.append(factor_table)
+        story.append(Spacer(1, 0.3*inch))
+    
+    # Recommendations
+    story.append(Paragraph("Recommendations", heading_style))
+    recommendations = []
+    
+    if user_data['smoker'] == 'yes':
+        recommendations.append("• Consider quitting smoking to reduce insurance costs by up to 150-250%")
+    
+    if user_data['bmi'] > 30:
+        recommendations.append("• A weight management program could help reduce your BMI and lower premiums")
+    
+    if risk_level == 'High':
+        recommendations.append("• Explore comprehensive insurance options to ensure adequate coverage")
+        recommendations.append("• Consider both government subsidies and private insurance plans")
+    
+    if comparison_data['govt_out_of_pocket'] < comparison_data['private_base']:
+        recommendations.append("• Government healthcare scheme may be more economical for your profile")
+    else:
+        recommendations.append("• Private insurance might offer better value with comprehensive coverage")
+    
+    if not recommendations:
+        recommendations.append("• Your insurance profile is healthy. Maintain your current lifestyle")
+        recommendations.append("• Review insurance options annually for the best rates")
+    
+    for rec in recommendations:
+        story.append(Paragraph(rec, styles['Normal']))
+        story.append(Spacer(1, 0.1*inch))
+    
+    story.append(Spacer(1, 0.3*inch))
+    
+    # Disclaimer
+    disclaimer_style = ParagraphStyle(
+        'Disclaimer',
+        parent=styles['Normal'],
+        fontSize=9,
+        textColor=colors.HexColor('#7f8c8d'),
+        alignment=TA_CENTER
+    )
+    story.append(Paragraph(
+        "This report provides estimates based on statistical models. Actual insurance costs may vary. "
+        "Please consult with insurance providers for accurate quotes.",
+        disclaimer_style
+    ))
+    
+    # Build PDF
+    doc.build(story)
+    buffer.seek(0)
+    return buffer
