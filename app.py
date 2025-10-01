@@ -680,9 +680,9 @@ with st.sidebar:
     st.header(t('language_selector'))
     language_option = st.selectbox(
         "", 
-        options=['en', 'hi'],
-        format_func=lambda x: 'English' if x == 'en' else 'हिन्दी',
-        index=0 if st.session_state.language == 'en' else 1,
+        options=['en', 'hi', 'ta'],
+        format_func=lambda x: 'English' if x == 'en' else ('हिन्दी' if x == 'hi' else 'தமிழ்'),
+        index=0 if st.session_state.language == 'en' else (1 if st.session_state.language == 'hi' else 2),
         key='language_selector'
     )
     
