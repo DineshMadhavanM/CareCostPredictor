@@ -284,8 +284,8 @@ def generate_pdf_report(user_data, predicted_cost, risk_level, comparison_data, 
     risk_color = '#27ae60' if risk_level == 'Low' else ('#f39c12' if risk_level == 'Medium' else '#e74c3c')
     
     prediction_data = [
-        ['Predicted Annual Cost:', f"${predicted_cost:,.2f}"],
-        ['Monthly Premium (Est.):', f"${predicted_cost/12:,.2f}"],
+        ['Predicted Annual Cost:', f"₹{predicted_cost:,.2f}"],
+        ['Monthly Premium (Est.):', f"₹{predicted_cost/12:,.2f}"],
         ['Risk Level:', risk_level]
     ]
     
@@ -310,9 +310,9 @@ def generate_pdf_report(user_data, predicted_cost, risk_level, comparison_data, 
     
     comparison_info = [
         ['Insurance Type', 'Coverage', 'Cost'],
-        ['Government Scheme', f"${comparison_data['govt_coverage']:,.2f}", f"Out-of-pocket: ${comparison_data['govt_out_of_pocket']:,.2f}"],
-        ['Private (Base Plan)', f"${comparison_data['private_base']:,.2f}", f"Est. ${comparison_data['private_base']:,.2f}"],
-        ['Private (Premium Plan)', f"${comparison_data['private_premium']:,.2f}", f"Est. ${comparison_data['private_premium']:,.2f}"]
+        ['Government Scheme', f"₹{comparison_data['govt_coverage']:,.2f}", f"Out-of-pocket: ₹{comparison_data['govt_out_of_pocket']:,.2f}"],
+        ['Private (Base Plan)', f"₹{comparison_data['private_base']:,.2f}", f"Est. ₹{comparison_data['private_base']:,.2f}"],
+        ['Private (Premium Plan)', f"₹{comparison_data['private_premium']:,.2f}", f"Est. ₹{comparison_data['private_premium']:,.2f}"]
     ]
     
     comparison_table = Table(comparison_info, colWidths=[2*inch, 2*inch, 2*inch])
@@ -335,9 +335,9 @@ def generate_pdf_report(user_data, predicted_cost, risk_level, comparison_data, 
     if factor_impacts:
         story.append(Paragraph("Cost Factor Analysis", heading_style))
         
-        factor_data = [['Factor', 'Impact ($)']]
+        factor_data = [['Factor', 'Impact (₹)']]
         for factor, impact in factor_impacts.items():
-            factor_data.append([factor, f"${impact:,.2f}"])
+            factor_data.append([factor, f"₹{impact:,.2f}"])
         
         factor_table = Table(factor_data, colWidths=[3*inch, 2*inch])
         factor_table.setStyle(TableStyle([
@@ -497,8 +497,8 @@ def get_government_scheme_recommendations(age, children, smoker, predicted_cost,
     if predicted_cost < 10000:
         recommendations.append({
             'name': 'Basic Healthcare Assistance Program',
-            'eligibility': 'All residents with annual healthcare costs below $10,000',
-            'coverage': 'Up to $5,000 annual coverage for basic healthcare needs',
+            'eligibility': 'All residents with annual healthcare costs below ₹10,000',
+            'coverage': 'Up to ₹5,000 annual coverage for basic healthcare needs',
             'benefits': [
                 'Primary care visits covered',
                 'Preventive care and vaccinations',
@@ -513,7 +513,7 @@ def get_government_scheme_recommendations(age, children, smoker, predicted_cost,
     if predicted_cost > 15000:
         recommendations.append({
             'name': 'Healthcare Cost Relief Program',
-            'eligibility': 'Individuals with high medical costs (>$15,000 annually)',
+            'eligibility': 'Individuals with high medical costs (>₹15,000 annually)',
             'coverage': 'Subsidized premiums and reduced out-of-pocket costs',
             'benefits': [
                 'Premium subsidies up to 80%',
