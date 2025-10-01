@@ -14,6 +14,10 @@ st.set_page_config(
     layout="wide"
 )
 
+# Initialize prediction history in session state
+if 'prediction_history' not in st.session_state:
+    st.session_state.prediction_history = []
+
 # Initialize model and data
 @st.cache_resource
 def initialize_app():
@@ -52,6 +56,28 @@ with st.sidebar:
     st.write(f"**BMI Range:** {df['bmi'].min():.1f} - {df['bmi'].max():.1f}")
     st.write(f"**Avg Cost:** ${df['charges'].mean():,.2f}")
     st.write(f"**Smokers:** {(df['smoker'] == 'yes').sum()} ({(df['smoker'] == 'yes').mean()*100:.1f}%)")
+    
+    st.markdown("---")
+    st.markdown("### 📥 Export Data")
+    st.metric("Predictions Made", len(st.session_state.prediction_history))
+    
+    if len(st.session_state.prediction_history) > 0:
+        history_df = pd.DataFrame(st.session_state.prediction_history)
+        csv_data = history_df.to_csv(index=False)
+        
+        st.download_button(
+            label="📊 Download CSV",
+            data=csv_data,
+            file_name=f"insurance_predictions_history.csv",
+            mime="text/csv",
+            use_container_width=True
+        )
+        
+        if st.button("🗑️ Clear History", use_container_width=True):
+            st.session_state.prediction_history = []
+            st.rerun()
+    else:
+        st.info("No predictions yet")
 
 # Main content tabs
 tab1, tab2, tab3, tab4 = st.tabs(["🔮 Prediction", "📊 Visualizations", "🔄 What-If Analysis", "💰 Cost Comparison"])
@@ -91,6 +117,22 @@ with tab1:
         # Make prediction
         predicted_cost = predict_cost(model_data, age, sex, bmi, children, smoker, region)
         risk_level, risk_icon = get_risk_level(predicted_cost)
+        
+        # Save to prediction history
+        from datetime import datetime
+        prediction_record = {
+            'timestamp': datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            'age': age,
+            'sex': sex,
+            'bmi': bmi,
+            'children': children,
+            'smoker': smoker,
+            'region': region,
+            'predicted_cost': predicted_cost,
+            'risk_level': risk_level,
+            'monthly_premium': predicted_cost / 12
+        }
+        st.session_state.prediction_history.append(prediction_record)
         
         # Display results
         st.markdown("---")
@@ -330,6 +372,23 @@ with tab4:
         # Predict cost
         predicted_cost = predict_cost(model_data, comp_age, comp_sex, comp_bmi, comp_children, comp_smoker, comp_region)
         comparison = get_govt_vs_private_comparison(predicted_cost)
+        risk_level_comp, _ = get_risk_level(predicted_cost)
+        
+        # Save to prediction history
+        from datetime import datetime
+        prediction_record = {
+            'timestamp': datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            'age': comp_age,
+            'sex': comp_sex,
+            'bmi': comp_bmi,
+            'children': comp_children,
+            'smoker': comp_smoker,
+            'region': comp_region,
+            'predicted_cost': predicted_cost,
+            'risk_level': risk_level_comp,
+            'monthly_premium': predicted_cost / 12
+        }
+        st.session_state.prediction_history.append(prediction_record)
         
         st.markdown("---")
         st.subheader("Cost Comparison Results")
