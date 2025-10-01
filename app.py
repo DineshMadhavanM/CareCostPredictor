@@ -7,6 +7,427 @@ from plotly.subplots import make_subplots
 from utils import load_model, predict_cost, get_risk_level, get_govt_vs_private_comparison, generate_pdf_report, estimate_accident_injury_cost, get_accident_cost_breakdown, get_government_scheme_recommendations
 import os
 
+# Translation Dictionaries
+translations = {
+    'en': {
+        'page_title': 'Medical Insurance Cost Predictor',
+        'main_title': '🏥 Medical Insurance Cost Predictor',
+        'main_description': '''This application uses advanced Machine Learning (Random Forest and XGBoost) to predict medical insurance costs 
+based on personal health and demographic factors. Explore how different factors affect insurance costs 
+and compare government vs private insurance options.''',
+        'language_selector': 'Language / भाषा',
+        'model_info': '📊 Model Information',
+        'model_type': 'Model Type',
+        'training_accuracy': 'Training Accuracy',
+        'testing_accuracy': 'Testing Accuracy',
+        'dataset_size': 'Dataset Size',
+        'samples': 'samples',
+        'model_comparison': '🏆 Model Comparison',
+        'random_forest': 'Random Forest',
+        'xgboost': 'XGBoost',
+        'xgb_improved': 'XGBoost improved by',
+        'rf_better': 'Random Forest performed better by',
+        'models_equal': 'Both models performed equally',
+        'dataset_stats': '📈 Dataset Statistics',
+        'age_range': 'Age Range',
+        'years': 'years',
+        'bmi_range': 'BMI Range',
+        'avg_cost': 'Avg Cost',
+        'smokers': 'Smokers',
+        'export_data': '📥 Export Data',
+        'predictions_made': 'Predictions Made',
+        'download_csv': '📊 Download CSV',
+        'clear_history': '🗑️ Clear History',
+        'no_predictions': 'No predictions yet',
+        'tab_prediction': '🔮 Prediction',
+        'tab_visualizations': '📊 Visualizations',
+        'tab_whatif': '🔄 What-If Analysis',
+        'tab_cost_comparison': '💰 Cost Comparison',
+        'tab_accident': '🚑 Accident/Injury Cost',
+        'insurance_cost_prediction': 'Insurance Cost Prediction',
+        'personal_info': 'Personal Information',
+        'age': 'Age',
+        'age_help': 'Your current age in years',
+        'gender': 'Gender',
+        'male': 'male',
+        'female': 'female',
+        'children': 'Number of Children',
+        'region': 'Region',
+        'northeast': 'northeast',
+        'northwest': 'northwest',
+        'southeast': 'southeast',
+        'southwest': 'southwest',
+        'health_info': 'Health Information',
+        'bmi': 'BMI (Body Mass Index)',
+        'bmi_help': 'BMI = weight(kg) / height(m)²',
+        'smoking_status': 'Smoking Status',
+        'yes': 'yes',
+        'no': 'no',
+        'bmi_category': 'BMI Category',
+        'underweight': 'Underweight',
+        'normal_weight': 'Normal weight',
+        'overweight': 'Overweight',
+        'obese': 'Obese',
+        'predict_button': '🔮 Predict Insurance Cost',
+        'prediction_results': 'Prediction Results',
+        'predicted_annual_cost': 'Predicted Annual Cost',
+        'risk_level': 'Risk Level',
+        'monthly_premium': 'Monthly Premium (Est.)',
+        'cost_factor_analysis': 'Cost Factor Analysis',
+        'age_factor': 'Age Factor',
+        'bmi_factor': 'BMI Factor',
+        'smoking_factor': 'Smoking Factor',
+        'children_factor': 'Children Factor',
+        'factor_impact_title': 'Estimated Impact of Each Factor on Cost',
+        'export_report': 'Export Report',
+        'download_pdf': '📄 Download PDF Report',
+        'interactive_visualizations': 'Interactive Data Visualizations',
+        'cost_vs_age': 'Insurance Cost vs Age',
+        'insurance_cost': 'Insurance Cost (₹)',
+        'age_years': 'Age (years)',
+        'avg_cost_children': 'Average Insurance Cost by Number of Children',
+        'average_cost': 'Average Cost (₹)',
+        'number_of_children': 'Number of Children',
+        'cost_vs_bmi': 'Insurance Cost vs BMI',
+        'smoking_impact': 'Smoking Status Impact on Insurance Cost',
+        'smoker': 'Smoker',
+        'regional_cost_analysis': 'Regional Cost Analysis',
+        'average': 'Average',
+        'minimum': 'Minimum',
+        'maximum': 'Maximum',
+        'whatif_tool': 'What-If Analysis Tool',
+        'whatif_description': 'Adjust parameters below to see how changes affect your insurance cost prediction',
+        'baseline_scenario': '📍 Baseline Scenario',
+        'baseline_age': 'Baseline Age',
+        'baseline_gender': 'Baseline Gender',
+        'baseline_bmi': 'Baseline BMI',
+        'baseline_children': 'Baseline Children',
+        'baseline_smoker': 'Baseline Smoker',
+        'baseline_region': 'Baseline Region',
+        'baseline_cost': 'Baseline Cost',
+        'whatif_scenario': '🔄 What-If Scenario',
+        'whatif_age': 'What-If Age',
+        'whatif_gender': 'What-If Gender',
+        'whatif_bmi': 'What-If BMI',
+        'whatif_children': 'What-If Children',
+        'whatif_smoker': 'What-If Smoker',
+        'whatif_region': 'What-If Region',
+        'whatif_cost': 'What-If Cost',
+        'scenario_comparison': 'Scenario Comparison',
+        'comparison_title': 'Cost Comparison: Baseline vs What-If',
+        'baseline': 'Baseline',
+        'whatif': 'What-If',
+        'parameter_changes': 'Parameter Changes',
+        'no_changes': 'No parameters changed. Adjust values to see the impact.',
+        'govt_vs_private': 'Government vs Private Insurance Comparison',
+        'govt_vs_private_desc': '''Compare estimated costs between government healthcare schemes and private insurance options.
+Government schemes typically provide basic coverage with lower premiums, while private insurance 
+offers comprehensive coverage with higher premiums.''',
+        'enter_details': 'Enter Your Details',
+        'compare_button': '💰 Compare Insurance Options',
+        'comparison_results': 'Cost Comparison Results',
+        'govt_scheme': '🏛️ Government Scheme',
+        'govt_coverage': 'Government Coverage',
+        'out_of_pocket': 'Your Out-of-Pocket',
+        'coverage_percentage': 'Coverage Percentage',
+        'pros': 'Pros:',
+        'cons': 'Cons:',
+        'govt_pro1': 'Lower premiums',
+        'govt_pro2': 'Basic coverage included',
+        'govt_pro3': 'Government subsidized',
+        'govt_con1': 'Limited coverage',
+        'govt_con2': 'Higher out-of-pocket costs',
+        'govt_con3': 'Fewer hospital choices',
+        'private_insurance': '🏥 Private Insurance',
+        'base_plan_cost': 'Base Plan Cost',
+        'premium_plan_cost': 'Premium Plan Cost',
+        'private_pro1': 'Comprehensive coverage',
+        'private_pro2': 'Wide hospital network',
+        'private_pro3': 'Additional benefits',
+        'private_con1': 'Higher premiums',
+        'private_con2': 'Complex terms',
+        'private_con3': 'Waiting periods',
+        'visual_breakdown': 'Visual Cost Breakdown',
+        'insurance_comparison': 'Insurance Cost Comparison',
+        'govt_coverage_label': 'Government\nCoverage',
+        'govt_oop_label': 'Government\nOut-of-Pocket',
+        'private_base_label': 'Private\nBase Plan',
+        'private_premium_label': 'Private\nPremium Plan',
+        'government': 'Government',
+        'private': 'Private',
+        'predicted_total': 'Predicted Total Cost',
+        'recommendations': '💡 Recommendations',
+        'govt_economical': '✅ Government scheme may be more economical if you can manage the out-of-pocket costs.',
+        'private_better': 'ℹ️ Private insurance might offer better value with comprehensive coverage.',
+        'smoker_warning': '⚠️ As a smoker, consider quitting to significantly reduce insurance costs. Smoking can increase costs by 150-250%.',
+        'bmi_warning': '⚠️ High BMI increases insurance costs. Consider a weight management program to reduce premiums.',
+        'eligible_schemes': '🏛️ Eligible Government Healthcare Schemes',
+        'schemes_description': 'Based on your profile, you may be eligible for the following government assistance programs:',
+        'high_priority': 'High',
+        'medium_priority': 'Medium',
+        'priority': 'Priority',
+        'eligibility': 'Eligibility',
+        'coverage': 'Coverage',
+        'benefits': 'Benefits',
+        'how_to_apply': 'How to Apply',
+        'highly_recommended': '✅ This program is highly recommended for your profile',
+        'qualify_info': 'You qualify for {count} government healthcare programs. Consider applying to maximize your coverage and reduce out-of-pocket costs.',
+        'accident_estimation': 'Accident/Injury Cost Estimation',
+        'accident_description': '''Estimate additional insurance costs for accidents or injuries. This helps you understand potential 
+out-of-pocket expenses and plan for unexpected medical events.''',
+        'your_profile': 'Your Profile',
+        'accident_details': 'Accident/Injury Details',
+        'accident_type': 'Type of Accident/Injury',
+        'accident_type_help': 'Select the type of accident or injury',
+        'car_accident': 'car accident',
+        'fall': 'fall',
+        'sports_injury': 'sports injury',
+        'workplace_injury': 'workplace injury',
+        'other': 'other',
+        'severity': 'Severity Level',
+        'severity_help': 'Minor: cuts, bruises | Moderate: sprains, minor fractures | Severe: major fractures, internal injuries | Critical: life-threatening',
+        'minor': 'minor',
+        'moderate': 'moderate',
+        'severe': 'severe',
+        'critical': 'critical',
+        'recovery_time': 'Estimated Recovery Time (days)',
+        'recovery_help': 'Number of days needed for full recovery',
+        'hospitalization': 'Hospitalization Required?',
+        'hospitalization_help': 'Will you need to stay in the hospital?',
+        'surgery': 'Surgery Required?',
+        'surgery_help': 'Will surgical intervention be necessary?',
+        'recovery_period': 'Recovery Period',
+        'days': 'days',
+        'months': 'months',
+        'estimate_accident_button': '💉 Estimate Accident/Injury Cost',
+        'cost_estimation_results': 'Cost Estimation Results',
+        'base_annual_insurance': 'Base Annual Insurance',
+        'accident_injury_cost': 'Accident/Injury Cost',
+        'total_cost': 'Total Cost',
+        'cost_increase': 'Cost Increase',
+        'cost_breakdown': 'Cost Breakdown',
+        'detailed_breakdown': 'Detailed Cost Breakdown',
+        'component': 'Component',
+        'financial_planning': '💰 Financial Planning',
+        'immediate_costs': 'Immediate Costs',
+        'emergency_treatment': 'Emergency Treatment',
+        'hospital_stay': 'Hospital Stay',
+        'surgery_cost': 'Surgery',
+        'ongoing_costs': 'Ongoing Costs',
+        'daily_care': 'Daily Care',
+        'recovery_medication': 'Recovery & Medication',
+        'monthly_average': 'Monthly Average'
+    },
+    'hi': {
+        'page_title': 'चिकित्सा बीमा लागत अनुमानक',
+        'main_title': '🏥 चिकित्सा बीमा लागत अनुमानक',
+        'main_description': '''यह एप्लिकेशन व्यक्तिगत स्वास्थ्य और जनसांख्यिकीय कारकों के आधार पर चिकित्सा बीमा लागत की भविष्यवाणी करने के लिए उन्नत मशीन लर्निंग (रैंडम फॉरेस्ट और XGBoost) का उपयोग करता है। जानें कि विभिन्न कारक बीमा लागत को कैसे प्रभावित करते हैं 
+और सरकारी बनाम निजी बीमा विकल्पों की तुलना करें।''',
+        'language_selector': 'भाषा / Language',
+        'model_info': '📊 मॉडल जानकारी',
+        'model_type': 'मॉडल प्रकार',
+        'training_accuracy': 'प्रशिक्षण सटीकता',
+        'testing_accuracy': 'परीक्षण सटीकता',
+        'dataset_size': 'डेटासेट आकार',
+        'samples': 'नमूने',
+        'model_comparison': '🏆 मॉडल तुलना',
+        'random_forest': 'रैंडम फॉरेस्ट',
+        'xgboost': 'XGBoost',
+        'xgb_improved': 'XGBoost में सुधार',
+        'rf_better': 'रैंडम फॉरेस्ट बेहतर प्रदर्शन',
+        'models_equal': 'दोनों मॉडल समान रूप से प्रदर्शन किया',
+        'dataset_stats': '📈 डेटासेट आँकड़े',
+        'age_range': 'आयु सीमा',
+        'years': 'वर्ष',
+        'bmi_range': 'BMI सीमा',
+        'avg_cost': 'औसत लागत',
+        'smokers': 'धूम्रपान करने वाले',
+        'export_data': '📥 डेटा निर्यात करें',
+        'predictions_made': 'की गई भविष्यवाणियाँ',
+        'download_csv': '📊 CSV डाउनलोड करें',
+        'clear_history': '🗑️ इतिहास साफ़ करें',
+        'no_predictions': 'अभी तक कोई भविष्यवाणी नहीं',
+        'tab_prediction': '🔮 भविष्यवाणी',
+        'tab_visualizations': '📊 विज़ुअलाइज़ेशन',
+        'tab_whatif': '🔄 यदि-तो विश्लेषण',
+        'tab_cost_comparison': '💰 लागत तुलना',
+        'tab_accident': '🚑 दुर्घटना/चोट लागत',
+        'insurance_cost_prediction': 'बीमा लागत भविष्यवाणी',
+        'personal_info': 'व्यक्तिगत जानकारी',
+        'age': 'आयु',
+        'age_help': 'वर्षों में आपकी वर्तमान आयु',
+        'gender': 'लिंग',
+        'male': 'पुरुष',
+        'female': 'महिला',
+        'children': 'बच्चों की संख्या',
+        'region': 'क्षेत्र',
+        'northeast': 'पूर्वोत्तर',
+        'northwest': 'उत्तर पश्चिम',
+        'southeast': 'दक्षिण पूर्व',
+        'southwest': 'दक्षिण पश्चिम',
+        'health_info': 'स्वास्थ्य जानकारी',
+        'bmi': 'BMI (बॉडी मास इंडेक्स)',
+        'bmi_help': 'BMI = वजन(किग्रा) / ऊंचाई(मी)²',
+        'smoking_status': 'धूम्रपान की स्थिति',
+        'yes': 'हाँ',
+        'no': 'नहीं',
+        'bmi_category': 'BMI श्रेणी',
+        'underweight': 'कम वजन',
+        'normal_weight': 'सामान्य वजन',
+        'overweight': 'अधिक वजन',
+        'obese': 'मोटापा',
+        'predict_button': '🔮 बीमा लागत की भविष्यवाणी करें',
+        'prediction_results': 'भविष्यवाणी परिणाम',
+        'predicted_annual_cost': 'अनुमानित वार्षिक लागत',
+        'risk_level': 'जोखिम स्तर',
+        'monthly_premium': 'मासिक प्रीमियम (अनुमानित)',
+        'cost_factor_analysis': 'लागत कारक विश्लेषण',
+        'age_factor': 'आयु कारक',
+        'bmi_factor': 'BMI कारक',
+        'smoking_factor': 'धूम्रपान कारक',
+        'children_factor': 'बच्चे कारक',
+        'factor_impact_title': 'प्रत्येक कारक का लागत पर अनुमानित प्रभाव',
+        'export_report': 'रिपोर्ट निर्यात करें',
+        'download_pdf': '📄 PDF रिपोर्ट डाउनलोड करें',
+        'interactive_visualizations': 'इंटरैक्टिव डेटा विज़ुअलाइज़ेशन',
+        'cost_vs_age': 'बीमा लागत बनाम आयु',
+        'insurance_cost': 'बीमा लागत (₹)',
+        'age_years': 'आयु (वर्ष)',
+        'avg_cost_children': 'बच्चों की संख्या के अनुसार औसत बीमा लागत',
+        'average_cost': 'औसत लागत (₹)',
+        'number_of_children': 'बच्चों की संख्या',
+        'cost_vs_bmi': 'बीमा लागत बनाम BMI',
+        'smoking_impact': 'बीमा लागत पर धूम्रपान स्थिति का प्रभाव',
+        'smoker': 'धूम्रपान करने वाला',
+        'regional_cost_analysis': 'क्षेत्रीय लागत विश्लेषण',
+        'average': 'औसत',
+        'minimum': 'न्यूनतम',
+        'maximum': 'अधिकतम',
+        'whatif_tool': 'यदि-तो विश्लेषण उपकरण',
+        'whatif_description': 'यह देखने के लिए नीचे पैरामीटर समायोजित करें कि परिवर्तन आपकी बीमा लागत भविष्यवाणी को कैसे प्रभावित करते हैं',
+        'baseline_scenario': '📍 आधार परिदृश्य',
+        'baseline_age': 'आधार आयु',
+        'baseline_gender': 'आधार लिंग',
+        'baseline_bmi': 'आधार BMI',
+        'baseline_children': 'आधार बच्चे',
+        'baseline_smoker': 'आधार धूम्रपान',
+        'baseline_region': 'आधार क्षेत्र',
+        'baseline_cost': 'आधार लागत',
+        'whatif_scenario': '🔄 यदि-तो परिदृश्य',
+        'whatif_age': 'यदि-तो आयु',
+        'whatif_gender': 'यदि-तो लिंग',
+        'whatif_bmi': 'यदि-तो BMI',
+        'whatif_children': 'यदि-तो बच्चे',
+        'whatif_smoker': 'यदि-तो धूम्रपान',
+        'whatif_region': 'यदि-तो क्षेत्र',
+        'whatif_cost': 'यदि-तो लागत',
+        'scenario_comparison': 'परिदृश्य तुलना',
+        'comparison_title': 'लागत तुलना: आधार बनाम यदि-तो',
+        'baseline': 'आधार',
+        'whatif': 'यदि-तो',
+        'parameter_changes': 'पैरामीटर परिवर्तन',
+        'no_changes': 'कोई पैरामीटर नहीं बदला। प्रभाव देखने के लिए मान समायोजित करें।',
+        'govt_vs_private': 'सरकारी बनाम निजी बीमा तुलना',
+        'govt_vs_private_desc': '''सरकारी स्वास्थ्य योजनाओं और निजी बीमा विकल्पों के बीच अनुमानित लागत की तुलना करें।
+सरकारी योजनाएं आमतौर पर कम प्रीमियम के साथ बुनियादी कवरेज प्रदान करती हैं, जबकि निजी बीमा 
+उच्च प्रीमियम के साथ व्यापक कवरेज प्रदान करता है।''',
+        'enter_details': 'अपना विवरण दर्ज करें',
+        'compare_button': '💰 बीमा विकल्पों की तुलना करें',
+        'comparison_results': 'लागत तुलना परिणाम',
+        'govt_scheme': '🏛️ सरकारी योजना',
+        'govt_coverage': 'सरकारी कवरेज',
+        'out_of_pocket': 'आपकी जेब से',
+        'coverage_percentage': 'कवरेज प्रतिशत',
+        'pros': 'फायदे:',
+        'cons': 'नुकसान:',
+        'govt_pro1': 'कम प्रीमियम',
+        'govt_pro2': 'बुनियादी कवरेज शामिल',
+        'govt_pro3': 'सरकारी सब्सिडी',
+        'govt_con1': 'सीमित कवरेज',
+        'govt_con2': 'अधिक जेब से खर्च',
+        'govt_con3': 'कम अस्पताल विकल्प',
+        'private_insurance': '🏥 निजी बीमा',
+        'base_plan_cost': 'बेस प्लान लागत',
+        'premium_plan_cost': 'प्रीमियम प्लान लागत',
+        'private_pro1': 'व्यापक कवरेज',
+        'private_pro2': 'व्यापक अस्पताल नेटवर्क',
+        'private_pro3': 'अतिरिक्त लाभ',
+        'private_con1': 'उच्च प्रीमियम',
+        'private_con2': 'जटिल शर्तें',
+        'private_con3': 'प्रतीक्षा अवधि',
+        'visual_breakdown': 'दृश्य लागत विवरण',
+        'insurance_comparison': 'बीमा लागत तुलना',
+        'govt_coverage_label': 'सरकारी\nकवरेज',
+        'govt_oop_label': 'सरकारी\nजेब से',
+        'private_base_label': 'निजी\nबेस प्लान',
+        'private_premium_label': 'निजी\nप्रीमियम प्लान',
+        'government': 'सरकारी',
+        'private': 'निजी',
+        'predicted_total': 'अनुमानित कुल लागत',
+        'recommendations': '💡 सिफारिशें',
+        'govt_economical': '✅ यदि आप जेब से खर्च प्रबंधित कर सकते हैं तो सरकारी योजना अधिक किफायती हो सकती है।',
+        'private_better': 'ℹ️ निजी बीमा व्यापक कवरेज के साथ बेहतर मूल्य प्रदान कर सकता है।',
+        'smoker_warning': '⚠️ धूम्रपान करने वाले के रूप में, बीमा लागत को काफी कम करने के लिए छोड़ने पर विचार करें। धूम्रपान से लागत 150-250% बढ़ सकती है।',
+        'bmi_warning': '⚠️ उच्च BMI बीमा लागत बढ़ाता है। प्रीमियम कम करने के लिए वजन प्रबंधन कार्यक्रम पर विचार करें।',
+        'eligible_schemes': '🏛️ पात्र सरकारी स्वास्थ्य योजनाएं',
+        'schemes_description': 'आपकी प्रोफ़ाइल के आधार पर, आप निम्नलिखित सरकारी सहायता कार्यक्रमों के लिए पात्र हो सकते हैं:',
+        'high_priority': 'उच्च',
+        'medium_priority': 'मध्यम',
+        'priority': 'प्राथमिकता',
+        'eligibility': 'पात्रता',
+        'coverage': 'कवरेज',
+        'benefits': 'लाभ',
+        'how_to_apply': 'आवेदन कैसे करें',
+        'highly_recommended': '✅ यह कार्यक्रम आपकी प्रोफ़ाइल के लिए अत्यधिक अनुशंसित है',
+        'qualify_info': 'आप {count} सरकारी स्वास्थ्य कार्यक्रमों के लिए योग्य हैं। अपनी कवरेज को अधिकतम करने और जेब से खर्च कम करने के लिए आवेदन करने पर विचार करें।',
+        'accident_estimation': 'दुर्घटना/चोट लागत अनुमान',
+        'accident_description': '''दुर्घटनाओं या चोटों के लिए अतिरिक्त बीमा लागत का अनुमान लगाएं। यह आपको संभावित 
+जेब से खर्च को समझने और अप्रत्याशित चिकित्सा घटनाओं के लिए योजना बनाने में मदद करता है।''',
+        'your_profile': 'आपकी प्रोफ़ाइल',
+        'accident_details': 'दुर्घटना/चोट विवरण',
+        'accident_type': 'दुर्घटना/चोट का प्रकार',
+        'accident_type_help': 'दुर्घटना या चोट का प्रकार चुनें',
+        'car_accident': 'कार दुर्घटना',
+        'fall': 'गिरना',
+        'sports_injury': 'खेल चोट',
+        'workplace_injury': 'कार्यस्थल चोट',
+        'other': 'अन्य',
+        'severity': 'गंभीरता स्तर',
+        'severity_help': 'मामूली: कट, चोट | मध्यम: मोच, मामूली फ्रैक्चर | गंभीर: बड़े फ्रैक्चर, आंतरिक चोटें | क्रिटिकल: जीवन-धमकी',
+        'minor': 'मामूली',
+        'moderate': 'मध्यम',
+        'severe': 'गंभीर',
+        'critical': 'क्रिटिकल',
+        'recovery_time': 'अनुमानित पुनर्प्राप्ति समय (दिन)',
+        'recovery_help': 'पूर्ण पुनर्प्राप्ति के लिए आवश्यक दिनों की संख्या',
+        'hospitalization': 'अस्पताल में भर्ती आवश्यक?',
+        'hospitalization_help': 'क्या आपको अस्पताल में रहने की आवश्यकता होगी?',
+        'surgery': 'सर्जरी आवश्यक?',
+        'surgery_help': 'क्या शल्य चिकित्सा हस्तक्षेप आवश्यक होगा?',
+        'recovery_period': 'पुनर्प्राप्ति अवधि',
+        'days': 'दिन',
+        'months': 'महीने',
+        'estimate_accident_button': '💉 दुर्घटना/चोट लागत का अनुमान लगाएं',
+        'cost_estimation_results': 'लागत अनुमान परिणाम',
+        'base_annual_insurance': 'आधार वार्षिक बीमा',
+        'accident_injury_cost': 'दुर्घटना/चोट लागत',
+        'total_cost': 'कुल लागत',
+        'cost_increase': 'लागत वृद्धि',
+        'cost_breakdown': 'लागत विवरण',
+        'detailed_breakdown': 'विस्तृत लागत विवरण',
+        'component': 'घटक',
+        'financial_planning': '💰 वित्तीय योजना',
+        'immediate_costs': 'तत्काल लागत',
+        'emergency_treatment': 'आपातकालीन उपचार',
+        'hospital_stay': 'अस्पताल में रहना',
+        'surgery_cost': 'सर्जरी',
+        'ongoing_costs': 'चल रही लागत',
+        'daily_care': 'दैनिक देखभाल',
+        'recovery_medication': 'पुनर्प्राप्ति और दवा',
+        'monthly_average': 'मासिक औसत'
+    }
+}
+
 # Page configuration
 st.set_page_config(
     page_title="Medical Insurance Cost Predictor",
@@ -14,9 +435,16 @@ st.set_page_config(
     layout="wide"
 )
 
-# Initialize prediction history in session state
+# Initialize session state
+if 'language' not in st.session_state:
+    st.session_state.language = 'en'
+
 if 'prediction_history' not in st.session_state:
     st.session_state.prediction_history = []
+
+# Helper function to get translation
+def t(key):
+    return translations[st.session_state.language].get(key, key)
 
 # Initialize model and data
 @st.cache_resource
@@ -35,99 +463,110 @@ def initialize_app():
 model_data, df = initialize_app()
 
 # Title and description
-st.title("🏥 Medical Insurance Cost Predictor")
-st.markdown("""
-This application uses advanced Machine Learning (Random Forest and XGBoost) to predict medical insurance costs 
-based on personal health and demographic factors. Explore how different factors affect insurance costs 
-and compare government vs private insurance options.
-""")
+st.title(t('main_title'))
+st.markdown(t('main_description'))
 
 # Sidebar for model info
 with st.sidebar:
-    st.header("📊 Model Information")
+    # Language selector
+    st.header(t('language_selector'))
+    language_option = st.selectbox(
+        "", 
+        options=['en', 'hi'],
+        format_func=lambda x: 'English' if x == 'en' else 'हिन्दी',
+        index=0 if st.session_state.language == 'en' else 1,
+        key='language_selector'
+    )
+    
+    if language_option != st.session_state.language:
+        st.session_state.language = language_option
+        st.rerun()
+    
+    st.markdown("---")
+    st.header(t('model_info'))
     model_type = model_data.get('model_type', 'Random Forest')
-    st.metric("Model Type", model_type)
-    st.metric("Training Accuracy", f"{model_data['train_score']:.2%}")
-    st.metric("Testing Accuracy", f"{model_data['test_score']:.2%}")
-    st.metric("Dataset Size", f"{len(df):,} samples")
+    st.metric(t('model_type'), model_type)
+    st.metric(t('training_accuracy'), f"{model_data['train_score']:.2%}")
+    st.metric(t('testing_accuracy'), f"{model_data['test_score']:.2%}")
+    st.metric(t('dataset_size'), f"{len(df):,} {t('samples')}")
     
     if model_data.get('xgb_score') is not None:
         st.markdown("---")
-        st.markdown("### 🏆 Model Comparison")
-        st.write(f"**Random Forest:** {model_data['rf_score']:.2%}")
-        st.write(f"**XGBoost:** {model_data['xgb_score']:.2%}")
+        st.markdown(f"### {t('model_comparison')}")
+        st.write(f"**{t('random_forest')}:** {model_data['rf_score']:.2%}")
+        st.write(f"**{t('xgboost')}:** {model_data['xgb_score']:.2%}")
         improvement = (model_data['xgb_score'] - model_data['rf_score']) * 100
         if improvement > 0:
-            st.success(f"✅ XGBoost improved by {improvement:.1f}%")
+            st.success(f"✅ {t('xgb_improved')} {improvement:.1f}%")
         elif improvement < 0:
-            st.info(f"ℹ️ Random Forest performed better by {abs(improvement):.1f}%")
+            st.info(f"ℹ️ {t('rf_better')} {abs(improvement):.1f}%")
         else:
-            st.info("Both models performed equally")
+            st.info(t('models_equal'))
     
     st.markdown("---")
-    st.markdown("### 📈 Dataset Statistics")
-    st.write(f"**Age Range:** {df['age'].min()} - {df['age'].max()} years")
-    st.write(f"**BMI Range:** {df['bmi'].min():.1f} - {df['bmi'].max():.1f}")
-    st.write(f"**Avg Cost:** ₹{df['charges'].mean():,.2f}")
-    st.write(f"**Smokers:** {(df['smoker'] == 'yes').sum()} ({(df['smoker'] == 'yes').mean()*100:.1f}%)")
+    st.markdown(f"### {t('dataset_stats')}")
+    st.write(f"**{t('age_range')}:** {df['age'].min()} - {df['age'].max()} {t('years')}")
+    st.write(f"**{t('bmi_range')}:** {df['bmi'].min():.1f} - {df['bmi'].max():.1f}")
+    st.write(f"**{t('avg_cost')}:** ₹{df['charges'].mean():,.2f}")
+    st.write(f"**{t('smokers')}:** {(df['smoker'] == 'yes').sum()} ({(df['smoker'] == 'yes').mean()*100:.1f}%)")
     
     st.markdown("---")
-    st.markdown("### 📥 Export Data")
-    st.metric("Predictions Made", len(st.session_state.prediction_history))
+    st.markdown(f"### {t('export_data')}")
+    st.metric(t('predictions_made'), len(st.session_state.prediction_history))
     
     if len(st.session_state.prediction_history) > 0:
         history_df = pd.DataFrame(st.session_state.prediction_history)
         csv_data = history_df.to_csv(index=False)
         
         st.download_button(
-            label="📊 Download CSV",
+            label=t('download_csv'),
             data=csv_data,
             file_name=f"insurance_predictions_history.csv",
             mime="text/csv",
             use_container_width=True
         )
         
-        if st.button("🗑️ Clear History", use_container_width=True):
+        if st.button(t('clear_history'), use_container_width=True):
             st.session_state.prediction_history = []
             st.rerun()
     else:
-        st.info("No predictions yet")
+        st.info(t('no_predictions'))
 
 # Main content tabs
-tab1, tab2, tab3, tab4, tab5 = st.tabs(["🔮 Prediction", "📊 Visualizations", "🔄 What-If Analysis", "💰 Cost Comparison", "🚑 Accident/Injury Cost"])
+tab1, tab2, tab3, tab4, tab5 = st.tabs([t('tab_prediction'), t('tab_visualizations'), t('tab_whatif'), t('tab_cost_comparison'), t('tab_accident')])
 
 # Tab 1: Prediction
 with tab1:
-    st.header("Insurance Cost Prediction")
+    st.header(t('insurance_cost_prediction'))
     
     col1, col2 = st.columns(2)
     
     with col1:
-        st.subheader("Personal Information")
-        age = st.slider("Age", min_value=18, max_value=64, value=30, help="Your current age in years")
-        sex = st.selectbox("Gender", options=['male', 'female'])
-        children = st.number_input("Number of Children", min_value=0, max_value=5, value=0, step=1)
-        region = st.selectbox("Region", options=['northeast', 'northwest', 'southeast', 'southwest'])
+        st.subheader(t('personal_info'))
+        age = st.slider(t('age'), min_value=18, max_value=64, value=30, help=t('age_help'))
+        sex = st.selectbox(t('gender'), options=['male', 'female'], format_func=lambda x: t(x))
+        children = st.number_input(t('children'), min_value=0, max_value=5, value=0, step=1)
+        region = st.selectbox(t('region'), options=['northeast', 'northwest', 'southeast', 'southwest'], format_func=lambda x: t(x))
     
     with col2:
-        st.subheader("Health Information")
-        bmi = st.slider("BMI (Body Mass Index)", min_value=15.0, max_value=50.0, value=25.0, step=0.1,
-                       help="BMI = weight(kg) / height(m)²")
-        smoker = st.selectbox("Smoking Status", options=['no', 'yes'])
+        st.subheader(t('health_info'))
+        bmi = st.slider(t('bmi'), min_value=15.0, max_value=50.0, value=25.0, step=0.1,
+                       help=t('bmi_help'))
+        smoker = st.selectbox(t('smoking_status'), options=['no', 'yes'], format_func=lambda x: t(x))
         
         # BMI category display
         if bmi < 18.5:
-            bmi_category = "Underweight"
+            bmi_category = t('underweight')
         elif bmi < 25:
-            bmi_category = "Normal weight"
+            bmi_category = t('normal_weight')
         elif bmi < 30:
-            bmi_category = "Overweight"
+            bmi_category = t('overweight')
         else:
-            bmi_category = "Obese"
-        st.info(f"BMI Category: **{bmi_category}**")
+            bmi_category = t('obese')
+        st.info(f"{t('bmi_category')}: **{bmi_category}**")
     
     # Predict button
-    if st.button("🔮 Predict Insurance Cost", type="primary", use_container_width=True):
+    if st.button(t('predict_button'), type="primary", use_container_width=True):
         # Make prediction
         predicted_cost = predict_cost(model_data, age, sex, bmi, children, smoker, region)
         risk_level, risk_icon = get_risk_level(predicted_cost)
@@ -150,32 +589,32 @@ with tab1:
         
         # Display results
         st.markdown("---")
-        st.subheader("Prediction Results")
+        st.subheader(t('prediction_results'))
         
         result_col1, result_col2, result_col3 = st.columns(3)
         
         with result_col1:
-            st.metric("Predicted Annual Cost", f"₹{predicted_cost:,.2f}")
+            st.metric(t('predicted_annual_cost'), f"₹{predicted_cost:,.2f}")
         
         with result_col2:
-            st.metric("Risk Level", f"{risk_icon} {risk_level}")
+            st.metric(t('risk_level'), f"{risk_icon} {risk_level}")
         
         with result_col3:
             monthly_cost = predicted_cost / 12
-            st.metric("Monthly Premium (Est.)", f"₹{monthly_cost:,.2f}")
+            st.metric(t('monthly_premium'), f"₹{monthly_cost:,.2f}")
         
         # Cost breakdown
         st.markdown("---")
-        st.subheader("Cost Factor Analysis")
+        st.subheader(t('cost_factor_analysis'))
         
         # Calculate impact of each factor
         base_prediction = predict_cost(model_data, 30, 'male', 25, 0, 'no', 'northeast')
         
         factor_impacts = {
-            'Age Factor': ((age - 30) * 250),
-            'BMI Factor': ((bmi - 25) * 200) if bmi > 25 else 0,
-            'Smoking Factor': (predicted_cost * 0.6) if smoker == 'yes' else 0,
-            'Children Factor': children * 500,
+            t('age_factor'): ((age - 30) * 250),
+            t('bmi_factor'): ((bmi - 25) * 200) if bmi > 25 else 0,
+            t('smoking_factor'): (predicted_cost * 0.6) if smoker == 'yes' else 0,
+            t('children_factor'): children * 500,
         }
         
         impact_df = pd.DataFrame({
@@ -184,14 +623,14 @@ with tab1:
         })
         
         fig_impact = px.bar(impact_df, x='Factor', y='Impact (₹)', 
-                           title='Estimated Impact of Each Factor on Cost',
+                           title=t('factor_impact_title'),
                            color='Impact (₹)',
                            color_continuous_scale='RdYlGn_r')
         st.plotly_chart(fig_impact, use_container_width=True)
         
         # PDF Export
         st.markdown("---")
-        st.subheader("Export Report")
+        st.subheader(t('export_report'))
         
         user_data = {
             'age': age,
@@ -206,7 +645,7 @@ with tab1:
         pdf_buffer = generate_pdf_report(user_data, predicted_cost, risk_level, comparison_data, factor_impacts)
         
         st.download_button(
-            label="📄 Download PDF Report",
+            label=t('download_pdf'),
             data=pdf_buffer,
             file_name=f"insurance_prediction_report_{age}y_{sex}_{region}.pdf",
             mime="application/pdf",
@@ -215,15 +654,15 @@ with tab1:
 
 # Tab 2: Visualizations
 with tab2:
-    st.header("Interactive Data Visualizations")
+    st.header(t('interactive_visualizations'))
     
     viz_col1, viz_col2 = st.columns(2)
     
     with viz_col1:
         # Cost vs Age
         fig_age = px.scatter(df, x='age', y='charges', color='smoker',
-                            title='Insurance Cost vs Age',
-                            labels={'charges': 'Insurance Cost (₹)', 'age': 'Age (years)'},
+                            title=t('cost_vs_age'),
+                            labels={'charges': t('insurance_cost'), 'age': t('age_years')},
                             color_discrete_map={'yes': '#ff4444', 'no': '#44ff44'},
                             trendline='lowess')
         fig_age.update_layout(height=400)
@@ -232,16 +671,16 @@ with tab2:
         # Cost vs Children
         avg_by_children = df.groupby('children')['charges'].mean().reset_index()
         fig_children = px.bar(avg_by_children, x='children', y='charges',
-                             title='Average Insurance Cost by Number of Children',
-                             labels={'charges': 'Average Cost (₹)', 'children': 'Number of Children'})
+                             title=t('avg_cost_children'),
+                             labels={'charges': t('average_cost'), 'children': t('number_of_children')})
         fig_children.update_layout(height=400)
         st.plotly_chart(fig_children, use_container_width=True)
     
     with viz_col2:
         # Cost vs BMI
         fig_bmi = px.scatter(df, x='bmi', y='charges', color='smoker',
-                            title='Insurance Cost vs BMI',
-                            labels={'charges': 'Insurance Cost (₹)', 'bmi': 'BMI'},
+                            title=t('cost_vs_bmi'),
+                            labels={'charges': t('insurance_cost'), 'bmi': 'BMI'},
                             color_discrete_map={'yes': '#ff4444', 'no': '#44ff44'},
                             trendline='lowess')
         fig_bmi.update_layout(height=400)
@@ -250,8 +689,8 @@ with tab2:
         # Smoking Impact
         avg_by_smoker = df.groupby('smoker')['charges'].mean().reset_index()
         fig_smoker = px.bar(avg_by_smoker, x='smoker', y='charges',
-                           title='Smoking Status Impact on Insurance Cost',
-                           labels={'charges': 'Average Cost (₹)', 'smoker': 'Smoker'},
+                           title=t('smoking_impact'),
+                           labels={'charges': t('average_cost'), 'smoker': t('smoker')},
                            color='smoker',
                            color_discrete_map={'yes': '#ff4444', 'no': '#44ff44'})
         fig_smoker.update_layout(height=400)
@@ -260,19 +699,19 @@ with tab2:
     # Regional analysis
     st.markdown("---")
     regional_stats = df.groupby('region')['charges'].agg(['mean', 'min', 'max']).reset_index()
-    regional_stats.columns = ['Region', 'Average Cost', 'Minimum Cost', 'Maximum Cost']
+    regional_stats.columns = [t('region'), t('average') + ' Cost', t('minimum') + ' Cost', t('maximum') + ' Cost']
     
     fig_region = go.Figure()
-    fig_region.add_trace(go.Bar(name='Average', x=regional_stats['Region'], y=regional_stats['Average Cost']))
-    fig_region.add_trace(go.Bar(name='Minimum', x=regional_stats['Region'], y=regional_stats['Minimum Cost']))
-    fig_region.add_trace(go.Bar(name='Maximum', x=regional_stats['Region'], y=regional_stats['Maximum Cost']))
-    fig_region.update_layout(title='Regional Cost Analysis', barmode='group', height=400)
+    fig_region.add_trace(go.Bar(name=t('average'), x=regional_stats[t('region')], y=regional_stats[t('average') + ' Cost']))
+    fig_region.add_trace(go.Bar(name=t('minimum'), x=regional_stats[t('region')], y=regional_stats[t('minimum') + ' Cost']))
+    fig_region.add_trace(go.Bar(name=t('maximum'), x=regional_stats[t('region')], y=regional_stats[t('maximum') + ' Cost']))
+    fig_region.update_layout(title=t('regional_cost_analysis'), barmode='group', height=400)
     st.plotly_chart(fig_region, use_container_width=True)
 
 # Tab 3: What-If Analysis
 with tab3:
-    st.header("What-If Analysis Tool")
-    st.markdown("Adjust parameters below to see how changes affect your insurance cost prediction")
+    st.header(t('whatif_tool'))
+    st.markdown(t('whatif_description'))
     
     # Store baseline values in session state
     if 'baseline_age' not in st.session_state:
@@ -286,103 +725,99 @@ with tab3:
     baseline_col, whatif_col = st.columns(2)
     
     with baseline_col:
-        st.subheader("📍 Baseline Scenario")
-        base_age = st.slider("Baseline Age", 18, 64, st.session_state.baseline_age, key='base_age')
-        base_sex = st.selectbox("Baseline Gender", ['male', 'female'], 
-                               index=0 if st.session_state.baseline_sex == 'male' else 1, key='base_sex')
-        base_bmi = st.slider("Baseline BMI", 15.0, 50.0, st.session_state.baseline_bmi, 0.1, key='base_bmi')
-        base_children = st.number_input("Baseline Children", 0, 5, st.session_state.baseline_children, key='base_children')
-        base_smoker = st.selectbox("Baseline Smoker", ['no', 'yes'],
-                                  index=0 if st.session_state.baseline_smoker == 'no' else 1, key='base_smoker')
-        base_region = st.selectbox("Baseline Region", ['northeast', 'northwest', 'southeast', 'southwest'],
+        st.subheader(t('baseline_scenario'))
+        base_age = st.slider(t('baseline_age'), 18, 64, st.session_state.baseline_age, key='base_age')
+        base_sex = st.selectbox(t('baseline_gender'), ['male', 'female'], 
+                               index=0 if st.session_state.baseline_sex == 'male' else 1, key='base_sex', format_func=lambda x: t(x))
+        base_bmi = st.slider(t('baseline_bmi'), 15.0, 50.0, st.session_state.baseline_bmi, 0.1, key='base_bmi')
+        base_children = st.number_input(t('baseline_children'), 0, 5, st.session_state.baseline_children, key='base_children')
+        base_smoker = st.selectbox(t('baseline_smoker'), ['no', 'yes'],
+                                  index=0 if st.session_state.baseline_smoker == 'no' else 1, key='base_smoker', format_func=lambda x: t(x))
+        base_region = st.selectbox(t('baseline_region'), ['northeast', 'northwest', 'southeast', 'southwest'],
                                   index=['northeast', 'northwest', 'southeast', 'southwest'].index(st.session_state.baseline_region),
-                                  key='base_region')
+                                  key='base_region', format_func=lambda x: t(x))
         
         baseline_cost = predict_cost(model_data, base_age, base_sex, base_bmi, base_children, base_smoker, base_region)
-        st.metric("Baseline Cost", f"₹{baseline_cost:,.2f}")
+        st.metric(t('baseline_cost'), f"₹{baseline_cost:,.2f}")
     
     with whatif_col:
-        st.subheader("🔄 What-If Scenario")
-        whatif_age = st.slider("What-If Age", 18, 64, base_age, key='whatif_age')
-        whatif_sex = st.selectbox("What-If Gender", ['male', 'female'], 
-                                 index=0 if base_sex == 'male' else 1, key='whatif_sex')
-        whatif_bmi = st.slider("What-If BMI", 15.0, 50.0, base_bmi, 0.1, key='whatif_bmi')
-        whatif_children = st.number_input("What-If Children", 0, 5, base_children, key='whatif_children')
-        whatif_smoker = st.selectbox("What-If Smoker", ['no', 'yes'],
-                                    index=0 if base_smoker == 'no' else 1, key='whatif_smoker')
-        whatif_region = st.selectbox("What-If Region", ['northeast', 'northwest', 'southeast', 'southwest'],
+        st.subheader(t('whatif_scenario'))
+        whatif_age = st.slider(t('whatif_age'), 18, 64, base_age, key='whatif_age')
+        whatif_sex = st.selectbox(t('whatif_gender'), ['male', 'female'], 
+                                 index=0 if base_sex == 'male' else 1, key='whatif_sex', format_func=lambda x: t(x))
+        whatif_bmi = st.slider(t('whatif_bmi'), 15.0, 50.0, base_bmi, 0.1, key='whatif_bmi')
+        whatif_children = st.number_input(t('whatif_children'), 0, 5, base_children, key='whatif_children')
+        whatif_smoker = st.selectbox(t('whatif_smoker'), ['no', 'yes'],
+                                    index=0 if base_smoker == 'no' else 1, key='whatif_smoker', format_func=lambda x: t(x))
+        whatif_region = st.selectbox(t('whatif_region'), ['northeast', 'northwest', 'southeast', 'southwest'],
                                     index=['northeast', 'northwest', 'southeast', 'southwest'].index(base_region),
-                                    key='whatif_region')
+                                    key='whatif_region', format_func=lambda x: t(x))
         
         whatif_cost = predict_cost(model_data, whatif_age, whatif_sex, whatif_bmi, whatif_children, whatif_smoker, whatif_region)
         cost_difference = whatif_cost - baseline_cost
         percent_change = (cost_difference / baseline_cost) * 100 if baseline_cost > 0 else 0
         
-        st.metric("What-If Cost", f"₹{whatif_cost:,.2f}", 
+        st.metric(t('whatif_cost'), f"₹{whatif_cost:,.2f}", 
                  delta=f"₹{cost_difference:,.2f} ({percent_change:+.1f}%)")
     
     # Comparison visualization
     st.markdown("---")
-    st.subheader("Scenario Comparison")
+    st.subheader(t('scenario_comparison'))
     
     comparison_data = pd.DataFrame({
-        'Scenario': ['Baseline', 'What-If'],
+        'Scenario': [t('baseline'), t('whatif')],
         'Cost': [baseline_cost, whatif_cost]
     })
     
     fig_comparison = px.bar(comparison_data, x='Scenario', y='Cost',
-                           title='Cost Comparison: Baseline vs What-If',
+                           title=t('comparison_title'),
                            color='Scenario',
-                           color_discrete_map={'Baseline': '#3498db', 'What-If': '#e74c3c'})
+                           color_discrete_map={t('baseline'): '#3498db', t('whatif'): '#e74c3c'})
     fig_comparison.update_layout(height=400)
     st.plotly_chart(fig_comparison, use_container_width=True)
     
     # Parameter change summary
-    st.subheader("Parameter Changes")
+    st.subheader(t('parameter_changes'))
     changes = []
     if base_age != whatif_age:
-        changes.append(f"Age: {base_age} → {whatif_age}")
+        changes.append(f"{t('age')}: {base_age} → {whatif_age}")
     if base_sex != whatif_sex:
-        changes.append(f"Gender: {base_sex} → {whatif_sex}")
+        changes.append(f"{t('gender')}: {t(base_sex)} → {t(whatif_sex)}")
     if base_bmi != whatif_bmi:
         changes.append(f"BMI: {base_bmi:.1f} → {whatif_bmi:.1f}")
     if base_children != whatif_children:
-        changes.append(f"Children: {base_children} → {whatif_children}")
+        changes.append(f"{t('children')}: {base_children} → {whatif_children}")
     if base_smoker != whatif_smoker:
-        changes.append(f"Smoker: {base_smoker} → {whatif_smoker}")
+        changes.append(f"{t('smoker')}: {t(base_smoker)} → {t(whatif_smoker)}")
     if base_region != whatif_region:
-        changes.append(f"Region: {base_region} → {whatif_region}")
+        changes.append(f"{t('region')}: {t(base_region)} → {t(whatif_region)}")
     
     if changes:
         for change in changes:
             st.write(f"• {change}")
     else:
-        st.info("No parameters changed. Adjust values to see the impact.")
+        st.info(t('no_changes'))
 
 # Tab 4: Cost Comparison
 with tab4:
-    st.header("Government vs Private Insurance Comparison")
-    st.markdown("""
-    Compare estimated costs between government healthcare schemes and private insurance options.
-    Government schemes typically provide basic coverage with lower premiums, while private insurance 
-    offers comprehensive coverage with higher premiums.
-    """)
+    st.header(t('govt_vs_private'))
+    st.markdown(t('govt_vs_private_desc'))
     
     # Input section
-    st.subheader("Enter Your Details")
+    st.subheader(t('enter_details'))
     comp_col1, comp_col2 = st.columns(2)
     
     with comp_col1:
-        comp_age = st.slider("Age", 18, 64, 35, key='comp_age')
-        comp_sex = st.selectbox("Gender", ['male', 'female'], key='comp_sex')
-        comp_bmi = st.slider("BMI", 15.0, 50.0, 27.0, 0.1, key='comp_bmi')
+        comp_age = st.slider(t('age'), 18, 64, 35, key='comp_age')
+        comp_sex = st.selectbox(t('gender'), ['male', 'female'], key='comp_sex', format_func=lambda x: t(x))
+        comp_bmi = st.slider(t('bmi'), 15.0, 50.0, 27.0, 0.1, key='comp_bmi')
     
     with comp_col2:
-        comp_children = st.number_input("Children", 0, 5, 1, key='comp_children')
-        comp_smoker = st.selectbox("Smoker", ['no', 'yes'], key='comp_smoker')
-        comp_region = st.selectbox("Region", ['northeast', 'northwest', 'southeast', 'southwest'], key='comp_region')
+        comp_children = st.number_input(t('children'), 0, 5, 1, key='comp_children')
+        comp_smoker = st.selectbox(t('smoker'), ['no', 'yes'], key='comp_smoker', format_func=lambda x: t(x))
+        comp_region = st.selectbox(t('region'), ['northeast', 'northwest', 'southeast', 'southwest'], key='comp_region', format_func=lambda x: t(x))
     
-    if st.button("💰 Compare Insurance Options", type="primary", use_container_width=True):
+    if st.button(t('compare_button'), type="primary", use_container_width=True):
         # Predict cost
         predicted_cost = predict_cost(model_data, comp_age, comp_sex, comp_bmi, comp_children, comp_smoker, comp_region)
         comparison = get_govt_vs_private_comparison(predicted_cost)
