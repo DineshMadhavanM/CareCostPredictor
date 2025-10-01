@@ -5,6 +5,11 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import LabelEncoder
 import pickle
 import os
+try:
+    import xgboost as xgb
+    XGBOOST_AVAILABLE = True
+except ImportError:
+    XGBOOST_AVAILABLE = False
 
 def generate_medical_dataset(n_samples=1338):
     """
@@ -73,7 +78,8 @@ def generate_medical_dataset(n_samples=1338):
 
 def train_model(df):
     """
-    Train Random Forest model on the medical cost dataset
+    Train Random Forest and XGBoost models on the medical cost dataset
+    Uses the best performing model based on test score
     """
     # Prepare features
     X = df.drop('charges', axis=1).copy()
@@ -92,22 +98,52 @@ def train_model(df):
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
     
     # Train Random Forest model
-    model = RandomForestRegressor(n_estimators=100, random_state=42, max_depth=10)
-    model.fit(X_train, y_train)
+    rf_model = RandomForestRegressor(n_estimators=100, random_state=42, max_depth=10)
+    rf_model.fit(X_train, y_train)
     
-    # Calculate score
-    train_score = model.score(X_train, y_train)
-    test_score = model.score(X_test, y_test)
+    rf_train_score = rf_model.score(X_train, y_train)
+    rf_test_score = rf_model.score(X_test, y_test)
+    
+    # Initialize best model as Random Forest
+    best_model = rf_model
+    best_train_score = rf_train_score
+    best_test_score = rf_test_score
+    model_type = 'Random Forest'
+    
+    # Train XGBoost model if available
+    xgb_test_score = None
+    if XGBOOST_AVAILABLE:
+        xgb_model = xgb.XGBRegressor(
+            n_estimators=100,
+            max_depth=6,
+            learning_rate=0.1,
+            random_state=42,
+            objective='reg:squarederror'
+        )
+        xgb_model.fit(X_train, y_train)
+        
+        xgb_train_score = xgb_model.score(X_train, y_train)
+        xgb_test_score = xgb_model.score(X_test, y_test)
+        
+        # Use XGBoost if it performs better
+        if xgb_test_score > rf_test_score:
+            best_model = xgb_model
+            best_train_score = xgb_train_score
+            best_test_score = xgb_test_score
+            model_type = 'XGBoost'
     
     # Save model and encoders
     model_data = {
-        'model': model,
+        'model': best_model,
+        'model_type': model_type,
         'le_sex': le_sex,
         'le_smoker': le_smoker,
         'le_region': le_region,
-        'train_score': train_score,
-        'test_score': test_score,
-        'feature_names': list(X.columns)
+        'train_score': best_train_score,
+        'test_score': best_test_score,
+        'feature_names': list(X.columns),
+        'rf_score': rf_test_score,
+        'xgb_score': xgb_test_score
     }
     
     with open('insurance_model.pkl', 'wb') as f:

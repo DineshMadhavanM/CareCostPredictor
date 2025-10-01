@@ -37,7 +37,7 @@ model_data, df = initialize_app()
 # Title and description
 st.title("🏥 Medical Insurance Cost Predictor")
 st.markdown("""
-This application uses Machine Learning (Random Forest Regression) to predict medical insurance costs 
+This application uses advanced Machine Learning (Random Forest and XGBoost) to predict medical insurance costs 
 based on personal health and demographic factors. Explore how different factors affect insurance costs 
 and compare government vs private insurance options.
 """)
@@ -45,10 +45,24 @@ and compare government vs private insurance options.
 # Sidebar for model info
 with st.sidebar:
     st.header("📊 Model Information")
-    st.metric("Model Type", "Random Forest")
+    model_type = model_data.get('model_type', 'Random Forest')
+    st.metric("Model Type", model_type)
     st.metric("Training Accuracy", f"{model_data['train_score']:.2%}")
     st.metric("Testing Accuracy", f"{model_data['test_score']:.2%}")
     st.metric("Dataset Size", f"{len(df):,} samples")
+    
+    if model_data.get('xgb_score') is not None:
+        st.markdown("---")
+        st.markdown("### 🏆 Model Comparison")
+        st.write(f"**Random Forest:** {model_data['rf_score']:.2%}")
+        st.write(f"**XGBoost:** {model_data['xgb_score']:.2%}")
+        improvement = (model_data['xgb_score'] - model_data['rf_score']) * 100
+        if improvement > 0:
+            st.success(f"✅ XGBoost improved by {improvement:.1f}%")
+        elif improvement < 0:
+            st.info(f"ℹ️ Random Forest performed better by {abs(improvement):.1f}%")
+        else:
+            st.info("Both models performed equally")
     
     st.markdown("---")
     st.markdown("### 📈 Dataset Statistics")
