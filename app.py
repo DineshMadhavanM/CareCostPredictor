@@ -68,7 +68,7 @@ with st.sidebar:
     st.markdown("### 📈 Dataset Statistics")
     st.write(f"**Age Range:** {df['age'].min()} - {df['age'].max()} years")
     st.write(f"**BMI Range:** {df['bmi'].min():.1f} - {df['bmi'].max():.1f}")
-    st.write(f"**Avg Cost:** ${df['charges'].mean():,.2f}")
+    st.write(f"**Avg Cost:** ₹{df['charges'].mean():,.2f}")
     st.write(f"**Smokers:** {(df['smoker'] == 'yes').sum()} ({(df['smoker'] == 'yes').mean()*100:.1f}%)")
     
     st.markdown("---")
@@ -155,14 +155,14 @@ with tab1:
         result_col1, result_col2, result_col3 = st.columns(3)
         
         with result_col1:
-            st.metric("Predicted Annual Cost", f"${predicted_cost:,.2f}")
+            st.metric("Predicted Annual Cost", f"₹{predicted_cost:,.2f}")
         
         with result_col2:
             st.metric("Risk Level", f"{risk_icon} {risk_level}")
         
         with result_col3:
             monthly_cost = predicted_cost / 12
-            st.metric("Monthly Premium (Est.)", f"${monthly_cost:,.2f}")
+            st.metric("Monthly Premium (Est.)", f"₹{monthly_cost:,.2f}")
         
         # Cost breakdown
         st.markdown("---")
@@ -180,12 +180,12 @@ with tab1:
         
         impact_df = pd.DataFrame({
             'Factor': factor_impacts.keys(),
-            'Impact ($)': factor_impacts.values()
+            'Impact (₹)': factor_impacts.values()
         })
         
-        fig_impact = px.bar(impact_df, x='Factor', y='Impact ($)', 
+        fig_impact = px.bar(impact_df, x='Factor', y='Impact (₹)', 
                            title='Estimated Impact of Each Factor on Cost',
-                           color='Impact ($)',
+                           color='Impact (₹)',
                            color_continuous_scale='RdYlGn_r')
         st.plotly_chart(fig_impact, use_container_width=True)
         
@@ -223,7 +223,7 @@ with tab2:
         # Cost vs Age
         fig_age = px.scatter(df, x='age', y='charges', color='smoker',
                             title='Insurance Cost vs Age',
-                            labels={'charges': 'Insurance Cost ($)', 'age': 'Age (years)'},
+                            labels={'charges': 'Insurance Cost (₹)', 'age': 'Age (years)'},
                             color_discrete_map={'yes': '#ff4444', 'no': '#44ff44'},
                             trendline='lowess')
         fig_age.update_layout(height=400)
@@ -233,7 +233,7 @@ with tab2:
         avg_by_children = df.groupby('children')['charges'].mean().reset_index()
         fig_children = px.bar(avg_by_children, x='children', y='charges',
                              title='Average Insurance Cost by Number of Children',
-                             labels={'charges': 'Average Cost ($)', 'children': 'Number of Children'})
+                             labels={'charges': 'Average Cost (₹)', 'children': 'Number of Children'})
         fig_children.update_layout(height=400)
         st.plotly_chart(fig_children, use_container_width=True)
     
@@ -241,7 +241,7 @@ with tab2:
         # Cost vs BMI
         fig_bmi = px.scatter(df, x='bmi', y='charges', color='smoker',
                             title='Insurance Cost vs BMI',
-                            labels={'charges': 'Insurance Cost ($)', 'bmi': 'BMI'},
+                            labels={'charges': 'Insurance Cost (₹)', 'bmi': 'BMI'},
                             color_discrete_map={'yes': '#ff4444', 'no': '#44ff44'},
                             trendline='lowess')
         fig_bmi.update_layout(height=400)
@@ -251,7 +251,7 @@ with tab2:
         avg_by_smoker = df.groupby('smoker')['charges'].mean().reset_index()
         fig_smoker = px.bar(avg_by_smoker, x='smoker', y='charges',
                            title='Smoking Status Impact on Insurance Cost',
-                           labels={'charges': 'Average Cost ($)', 'smoker': 'Smoker'},
+                           labels={'charges': 'Average Cost (₹)', 'smoker': 'Smoker'},
                            color='smoker',
                            color_discrete_map={'yes': '#ff4444', 'no': '#44ff44'})
         fig_smoker.update_layout(height=400)
@@ -299,7 +299,7 @@ with tab3:
                                   key='base_region')
         
         baseline_cost = predict_cost(model_data, base_age, base_sex, base_bmi, base_children, base_smoker, base_region)
-        st.metric("Baseline Cost", f"${baseline_cost:,.2f}")
+        st.metric("Baseline Cost", f"₹{baseline_cost:,.2f}")
     
     with whatif_col:
         st.subheader("🔄 What-If Scenario")
@@ -318,8 +318,8 @@ with tab3:
         cost_difference = whatif_cost - baseline_cost
         percent_change = (cost_difference / baseline_cost) * 100 if baseline_cost > 0 else 0
         
-        st.metric("What-If Cost", f"${whatif_cost:,.2f}", 
-                 delta=f"${cost_difference:,.2f} ({percent_change:+.1f}%)")
+        st.metric("What-If Cost", f"₹{whatif_cost:,.2f}", 
+                 delta=f"₹{cost_difference:,.2f} ({percent_change:+.1f}%)")
     
     # Comparison visualization
     st.markdown("---")
@@ -412,8 +412,8 @@ with tab4:
         
         with govt_col:
             st.markdown("### 🏛️ Government Scheme")
-            st.metric("Government Coverage", f"${comparison['govt_coverage']:,.2f}")
-            st.metric("Your Out-of-Pocket", f"${comparison['govt_out_of_pocket']:,.2f}")
+            st.metric("Government Coverage", f"₹{comparison['govt_coverage']:,.2f}")
+            st.metric("Your Out-of-Pocket", f"₹{comparison['govt_out_of_pocket']:,.2f}")
             st.metric("Coverage Percentage", f"{(comparison['govt_coverage']/predicted_cost)*100:.1f}%")
             
             st.markdown("**Pros:**")
@@ -428,8 +428,8 @@ with tab4:
         
         with private_col:
             st.markdown("### 🏥 Private Insurance")
-            st.metric("Base Plan Cost", f"${comparison['private_base']:,.2f}")
-            st.metric("Premium Plan Cost", f"${comparison['private_premium']:,.2f}")
+            st.metric("Base Plan Cost", f"₹{comparison['private_base']:,.2f}")
+            st.metric("Premium Plan Cost", f"₹{comparison['private_premium']:,.2f}")
             avg_private = (comparison['private_base'] + comparison['private_premium']) / 2
             st.metric("Coverage Percentage", f"{(avg_private/predicted_cost)*100:.1f}%")
             
@@ -450,17 +450,17 @@ with tab4:
         comparison_df = pd.DataFrame({
             'Insurance Type': ['Government\nCoverage', 'Government\nOut-of-Pocket', 
                              'Private\nBase Plan', 'Private\nPremium Plan'],
-            'Cost ($)': [comparison['govt_coverage'], comparison['govt_out_of_pocket'],
+            'Cost (₹)': [comparison['govt_coverage'], comparison['govt_out_of_pocket'],
                         comparison['private_base'], comparison['private_premium']],
             'Category': ['Government', 'Government', 'Private', 'Private']
         })
         
-        fig_comp = px.bar(comparison_df, x='Insurance Type', y='Cost ($)', 
+        fig_comp = px.bar(comparison_df, x='Insurance Type', y='Cost (₹)', 
                          color='Category',
                          title='Insurance Cost Comparison',
                          color_discrete_map={'Government': '#2ecc71', 'Private': '#3498db'})
         fig_comp.add_hline(y=predicted_cost, line_dash="dash", line_color="red",
-                          annotation_text=f"Predicted Total Cost: ${predicted_cost:,.2f}")
+                          annotation_text=f"Predicted Total Cost: ₹{predicted_cost:,.2f}")
         st.plotly_chart(fig_comp, use_container_width=True)
         
         # Recommendations
@@ -586,13 +586,13 @@ with tab5:
         metric_col1, metric_col2, metric_col3, metric_col4 = st.columns(4)
         
         with metric_col1:
-            st.metric("Base Annual Insurance", f"${base_cost:,.2f}")
+            st.metric("Base Annual Insurance", f"₹{base_cost:,.2f}")
         
         with metric_col2:
-            st.metric("Accident/Injury Cost", f"${accident_cost:,.2f}")
+            st.metric("Accident/Injury Cost", f"₹{accident_cost:,.2f}")
         
         with metric_col3:
-            st.metric("Total Cost", f"${total_cost:,.2f}")
+            st.metric("Total Cost", f"₹{total_cost:,.2f}")
         
         with metric_col4:
             increase_pct = (accident_cost / base_cost) * 100
@@ -606,12 +606,12 @@ with tab5:
         
         breakdown_df = pd.DataFrame({
             'Component': list(breakdown.keys()),
-            'Cost ($)': list(breakdown.values())
+            'Cost (₹)': list(breakdown.values())
         })
         
-        fig_breakdown = px.bar(breakdown_df, x='Component', y='Cost ($)',
+        fig_breakdown = px.bar(breakdown_df, x='Component', y='Cost (₹)',
                               title='Detailed Cost Breakdown',
-                              color='Cost ($)',
+                              color='Cost (₹)',
                               color_continuous_scale='Reds')
         fig_breakdown.update_layout(height=400)
         st.plotly_chart(fig_breakdown, use_container_width=True)
@@ -624,18 +624,18 @@ with tab5:
         
         with plan_col1:
             st.markdown("### Immediate Costs")
-            st.write(f"**Emergency Treatment:** ${breakdown.get('Base Treatment Cost', 0):,.2f}")
+            st.write(f"**Emergency Treatment:** ₹{breakdown.get('Base Treatment Cost', 0):,.2f}")
             if 'Hospitalization' in breakdown:
-                st.write(f"**Hospital Stay:** ${breakdown['Hospitalization']:,.2f}")
+                st.write(f"**Hospital Stay:** ₹{breakdown['Hospitalization']:,.2f}")
             if 'Surgery' in breakdown:
-                st.write(f"**Surgery:** ${breakdown['Surgery']:,.2f}")
+                st.write(f"**Surgery:** ₹{breakdown['Surgery']:,.2f}")
         
         with plan_col2:
             st.markdown("### Ongoing Costs")
             if 'Daily Hospital Care' in breakdown:
-                st.write(f"**Daily Care ({recovery_days} days):** ${breakdown['Daily Hospital Care']:,.2f}")
-            st.write(f"**Recovery & Medication:** ${breakdown.get('Recovery & Medication', 0):,.2f}")
-            st.write(f"**Monthly Average:** ${accident_cost/12:,.2f}")
+                st.write(f"**Daily Care ({recovery_days} days):** ₹{breakdown['Daily Hospital Care']:,.2f}")
+            st.write(f"**Recovery & Medication:** ₹{breakdown.get('Recovery & Medication', 0):,.2f}")
+            st.write(f"**Monthly Average:** ₹{accident_cost/12:,.2f}")
         
         # Insurance Coverage Estimates
         st.markdown("---")
@@ -648,15 +648,15 @@ with tab5:
         
         with coverage_col1:
             st.markdown("### 🏛️ Government Insurance")
-            st.metric("Estimated Coverage", f"${govt_accident_coverage:,.2f}")
-            st.metric("Your Out-of-Pocket", f"${accident_cost - govt_accident_coverage:,.2f}")
+            st.metric("Estimated Coverage", f"₹{govt_accident_coverage:,.2f}")
+            st.metric("Your Out-of-Pocket", f"₹{accident_cost - govt_accident_coverage:,.2f}")
             coverage_pct = (govt_accident_coverage / accident_cost) * 100
             st.metric("Coverage %", f"{coverage_pct:.1f}%")
         
         with coverage_col2:
             st.markdown("### 🏥 Private Insurance")
-            st.metric("Estimated Coverage", f"${private_accident_coverage:,.2f}")
-            st.metric("Your Out-of-Pocket", f"${accident_cost - private_accident_coverage:,.2f}")
+            st.metric("Estimated Coverage", f"₹{private_accident_coverage:,.2f}")
+            st.metric("Your Out-of-Pocket", f"₹{accident_cost - private_accident_coverage:,.2f}")
             coverage_pct = (private_accident_coverage / accident_cost) * 100
             st.metric("Coverage %", f"{coverage_pct:.1f}%")
         
