@@ -4,7 +4,7 @@ import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
-from utils import load_model, predict_cost, get_risk_level, get_govt_vs_private_comparison, generate_pdf_report, estimate_accident_injury_cost, get_accident_cost_breakdown
+from utils import load_model, predict_cost, get_risk_level, get_govt_vs_private_comparison, generate_pdf_report, estimate_accident_injury_cost, get_accident_cost_breakdown, get_government_scheme_recommendations
 import os
 
 # Page configuration
@@ -463,6 +463,32 @@ with tab4:
         
         if comp_bmi > 30:
             st.warning("⚠️ High BMI increases insurance costs. Consider a weight management program to reduce premiums.")
+        
+        # Government Scheme Recommendations
+        st.markdown("---")
+        st.subheader("🏛️ Eligible Government Healthcare Schemes")
+        st.markdown("Based on your profile, you may be eligible for the following government assistance programs:")
+        
+        recommendations = get_government_scheme_recommendations(
+            comp_age, comp_children, comp_smoker, predicted_cost, comp_bmi, comp_region
+        )
+        
+        for i, rec in enumerate(recommendations):
+            with st.expander(f"{'🔴' if rec['priority'] == 'High' else '🟡'} {rec['name']} - {rec['priority']} Priority"):
+                st.markdown(f"**Eligibility:** {rec['eligibility']}")
+                st.markdown(f"**Coverage:** {rec['coverage']}")
+                
+                st.markdown("**Benefits:**")
+                for benefit in rec['benefits']:
+                    st.write(f"• {benefit}")
+                
+                st.markdown(f"**How to Apply:** {rec['application']}")
+                
+                if rec['priority'] == 'High':
+                    st.success("✅ This program is highly recommended for your profile")
+        
+        if len(recommendations) > 0:
+            st.info(f"💡 You qualify for {len(recommendations)} government healthcare programs. Consider applying to maximize your coverage and reduce out-of-pocket costs.")
 
 # Tab 5: Accident/Injury Cost Estimation
 with tab5:

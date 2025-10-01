@@ -450,3 +450,146 @@ def get_accident_cost_breakdown(accident_type, severity, hospitalization, surger
     breakdown['Recovery & Medication'] = recovery_days * 100
     
     return breakdown
+
+def get_government_scheme_recommendations(age, children, smoker, predicted_cost, bmi, region):
+    """
+    Recommend government healthcare schemes based on user profile and predicted cost
+    """
+    recommendations = []
+    
+    # Universal Healthcare Program
+    if predicted_cost < 10000:
+        recommendations.append({
+            'name': 'Basic Healthcare Assistance Program',
+            'eligibility': 'All residents with annual healthcare costs below $10,000',
+            'coverage': 'Up to $5,000 annual coverage for basic healthcare needs',
+            'benefits': [
+                'Primary care visits covered',
+                'Preventive care and vaccinations',
+                'Generic prescription medications',
+                'Basic diagnostic tests'
+            ],
+            'application': 'Apply online at your state healthcare marketplace',
+            'priority': 'High'
+        })
+    
+    # Low-Income Healthcare Subsidy
+    if predicted_cost > 15000:
+        recommendations.append({
+            'name': 'Healthcare Cost Relief Program',
+            'eligibility': 'Individuals with high medical costs (>$15,000 annually)',
+            'coverage': 'Subsidized premiums and reduced out-of-pocket costs',
+            'benefits': [
+                'Premium subsidies up to 80%',
+                'Reduced deductibles and copays',
+                'Coverage for chronic condition management',
+                'Prescription drug assistance'
+            ],
+            'application': 'Contact your local health department or apply online',
+            'priority': 'High'
+        })
+    
+    # Family Healthcare Support
+    if children >= 2:
+        recommendations.append({
+            'name': 'Family Healthcare Support Program',
+            'eligibility': 'Families with 2 or more dependent children',
+            'coverage': f'Coverage for family of {children + 1} members',
+            'benefits': [
+                'Pediatric care coverage',
+                'Maternity and newborn care',
+                'Family dental and vision',
+                'Mental health services for children'
+            ],
+            'application': 'Apply through state family services department',
+            'priority': 'Medium'
+        })
+    
+    # Senior Healthcare Program
+    if age >= 55:
+        recommendations.append({
+            'name': 'Senior Health Assistance Program',
+            'eligibility': 'Adults aged 55 and older',
+            'coverage': 'Comprehensive coverage for age-related health needs',
+            'benefits': [
+                'Annual health screenings',
+                'Chronic disease management',
+                'Prescription drug coverage',
+                'Home healthcare services',
+                'Preventive care services'
+            ],
+            'application': 'Enroll through senior services office or online portal',
+            'priority': 'High'
+        })
+    
+    # Smoking Cessation Program
+    if smoker == 'yes':
+        recommendations.append({
+            'name': 'Tobacco Cessation Support Program',
+            'eligibility': 'Current smokers seeking to quit',
+            'coverage': 'Free cessation support and medications',
+            'benefits': [
+                'Nicotine replacement therapy',
+                'Counseling and support groups',
+                'Prescription cessation medications',
+                'Follow-up care for 12 months',
+                'Can reduce insurance costs by 150-250%'
+            ],
+            'application': 'Call the quitline or visit cessation program website',
+            'priority': 'High'
+        })
+    
+    # Weight Management Program
+    if bmi > 30:
+        recommendations.append({
+            'name': 'Healthy Weight Initiative',
+            'eligibility': 'Individuals with BMI > 30',
+            'coverage': 'Free weight management and nutrition services',
+            'benefits': [
+                'Nutritionist consultations',
+                'Fitness program access',
+                'Weight loss medications (if medically necessary)',
+                'Diabetes prevention program',
+                'Can reduce insurance premiums'
+            ],
+            'application': 'Enroll through primary care physician or health department',
+            'priority': 'Medium'
+        })
+    
+    # Regional Health Programs
+    if region in ['southeast', 'southwest']:
+        recommendations.append({
+            'name': 'Regional Health Access Program',
+            'eligibility': f'Residents of {region} region',
+            'coverage': 'Enhanced access to regional healthcare facilities',
+            'benefits': [
+                'Network of community health centers',
+                'Telehealth services',
+                'Mobile health clinics',
+                'Sliding scale fees based on income'
+            ],
+            'application': 'Contact regional health authority',
+            'priority': 'Medium'
+        })
+    
+    # Preventive Care Program (for everyone)
+    recommendations.append({
+        'name': 'National Preventive Care Initiative',
+        'eligibility': 'All residents',
+        'coverage': 'Free preventive care services',
+        'benefits': [
+            'Annual wellness exam',
+            'Cancer screenings',
+            'Immunizations',
+            'Blood pressure and cholesterol checks',
+            'Mental health screening'
+        ],
+        'application': 'Available at all participating healthcare providers',
+        'priority': 'Medium'
+    })
+    
+    # Sort by priority
+    priority_order = {'High': 0, 'Medium': 1, 'Low': 2}
+    recommendations.sort(key=lambda x: priority_order.get(x['priority'], 2))
+    
+    return recommendations
