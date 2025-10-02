@@ -1234,6 +1234,145 @@ with tab4:
     st.header(t('govt_vs_private'))
     st.markdown(t('govt_vs_private_desc'))
     
+    # Insurance Company Data
+    insurance_companies = {
+        'Life Insurance Corporation of India (LIC)': {
+            'type': 'Life Insurance',
+            'life': True,
+            'general': False,
+            'health': False
+        },
+        'HDFC Life': {
+            'type': 'Life Insurance',
+            'life': True,
+            'general': False,
+            'health': False
+        },
+        'ICICI Prudential Life': {
+            'type': 'Life Insurance',
+            'life': True,
+            'general': False,
+            'health': False
+        },
+        'SBI Life': {
+            'type': 'Life Insurance',
+            'life': True,
+            'general': False,
+            'health': False
+        },
+        'Max Life': {
+            'type': 'Life Insurance',
+            'life': True,
+            'general': False,
+            'health': False
+        },
+        'Aditya Birla Sun Life': {
+            'type': 'Life Insurance',
+            'life': True,
+            'general': False,
+            'health': False
+        },
+        'Kotak Mahindra Life': {
+            'type': 'Life Insurance',
+            'life': True,
+            'general': False,
+            'health': False
+        },
+        'TATA AIA Life': {
+            'type': 'Life Insurance',
+            'life': True,
+            'general': False,
+            'health': False
+        },
+        'Bajaj Allianz Life': {
+            'type': 'Life & General Insurance',
+            'life': True,
+            'general': True,
+            'health': True
+        },
+        'ICICI Lombard General Insurance': {
+            'type': 'General & Health Insurance',
+            'life': False,
+            'general': True,
+            'health': True
+        },
+        'Star Health & Allied Insurance': {
+            'type': 'Stand-alone Health Insurance',
+            'life': False,
+            'general': True,
+            'health': True
+        },
+        'Aditya Birla Health Insurance': {
+            'type': 'Stand-alone Health Insurance',
+            'life': False,
+            'general': True,
+            'health': True
+        },
+        'Niva Bupa Health Insurance': {
+            'type': 'Stand-alone Health Insurance',
+            'life': False,
+            'general': True,
+            'health': True
+        },
+        'Care Health Insurance': {
+            'type': 'Stand-alone Health Insurance',
+            'life': False,
+            'general': True,
+            'health': True
+        },
+        'Manipal Cigna Health Insurance': {
+            'type': 'Stand-alone Health Insurance',
+            'life': False,
+            'general': True,
+            'health': True
+        }
+    }
+    
+    # Insurance Company Selector
+    st.subheader("🏢 Select Insurance Company")
+    
+    insurance_filter = st.radio(
+        "Filter by Insurance Type",
+        ['All Companies', 'Life Insurance', 'General Insurance', 'Health Insurance'],
+        horizontal=True
+    )
+    
+    filtered_companies = []
+    if insurance_filter == 'All Companies':
+        filtered_companies = list(insurance_companies.keys())
+    elif insurance_filter == 'Life Insurance':
+        filtered_companies = [k for k, v in insurance_companies.items() if v['life']]
+    elif insurance_filter == 'General Insurance':
+        filtered_companies = [k for k, v in insurance_companies.items() if v['general']]
+    elif insurance_filter == 'Health Insurance':
+        filtered_companies = [k for k, v in insurance_companies.items() if v['health']]
+    
+    selected_company = st.selectbox(
+        "Choose Insurance Company",
+        filtered_companies,
+        index=0 if filtered_companies else None
+    )
+    
+    if selected_company:
+        company_info = insurance_companies[selected_company]
+        col_info1, col_info2, col_info3 = st.columns(3)
+        
+        with col_info1:
+            life_icon = "✅" if company_info['life'] else "❌"
+            st.metric("Life Insurance", life_icon)
+        
+        with col_info2:
+            general_icon = "✅" if company_info['general'] else "❌"
+            st.metric("General Insurance", general_icon)
+        
+        with col_info3:
+            health_icon = "✅" if company_info['health'] else "❌"
+            st.metric("Health Insurance", health_icon)
+        
+        st.info(f"📋 **Company Type:** {company_info['type']}")
+    
+    st.markdown("---")
+    
     # Input section
     st.subheader(t('enter_details'))
     comp_col1, comp_col2 = st.columns(2)
