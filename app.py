@@ -1412,6 +1412,43 @@ with tab4:
         st.markdown("---")
         st.subheader("Cost Comparison Results")
         
+        # Display selected company information and adjust costs
+        health_multiplier = 1.0
+        if selected_company:
+            st.success(f"✅ **Selected Insurance Provider:** {selected_company}")
+            company_info = insurance_companies[selected_company]
+            
+            provider_col1, provider_col2 = st.columns(2)
+            with provider_col1:
+                st.markdown(f"**Provider Type:** {company_info['type']}")
+            
+            with provider_col2:
+                coverage_types = []
+                if company_info['health']:
+                    coverage_types.append("Health")
+                if company_info['life']:
+                    coverage_types.append("Life")
+                if company_info['general']:
+                    coverage_types.append("General")
+                st.markdown(f"**Available Coverage:** {', '.join(coverage_types)}")
+            
+            if company_info['health']:
+                if 'Stand-alone' in company_info['type']:
+                    health_multiplier = 0.95
+                    st.info("💡 This stand-alone health insurer typically offers specialized health coverage with competitive premiums (5% discount applied)")
+                elif company_info['life'] and company_info['health']:
+                    health_multiplier = 1.05
+                    st.info("💡 This multi-type insurer offers bundled benefits but may have slightly higher premiums (5% markup)")
+                else:
+                    st.info("💡 Standard health insurance rates apply for this provider")
+            else:
+                st.warning("⚠️ This company doesn't offer health insurance. Consider selecting a health insurance provider for medical coverage.")
+        
+        comparison['private_base'] = comparison['private_base'] * health_multiplier
+        comparison['private_premium'] = comparison['private_premium'] * health_multiplier
+        
+        st.markdown("---")
+        
         # Create comparison cards
         govt_col, private_col = st.columns(2)
         
