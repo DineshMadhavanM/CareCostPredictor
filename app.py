@@ -875,9 +875,7 @@ def initialize_app():
     if os.path.exists('insurance_data.csv'):
         df = pd.read_csv('insurance_data.csv')
     else:
-        from utils import generate_medical_dataset
-        df = generate_medical_dataset()
-        df.to_csv('insurance_data.csv', index=False)
+        raise FileNotFoundError("insurance_data.csv not found. Please provide a real insurance dataset.")
     
     return model_data, df
 

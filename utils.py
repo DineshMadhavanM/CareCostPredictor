@@ -156,10 +156,12 @@ def load_model():
     Load the trained model and encoders
     """
     if not os.path.exists('insurance_model.pkl'):
-        # If model doesn't exist, create dataset and train
-        df = generate_medical_dataset()
-        df.to_csv('insurance_data.csv', index=False)
-        return train_model(df)
+        # If model doesn't exist, load existing dataset and train
+        if os.path.exists('insurance_data.csv'):
+            df = pd.read_csv('insurance_data.csv')
+            return train_model(df)
+        else:
+            raise FileNotFoundError("No model or dataset found. Please provide insurance_data.csv to train the model.")
     
     with open('insurance_model.pkl', 'rb') as f:
         return pickle.load(f)
